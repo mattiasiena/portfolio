@@ -287,6 +287,7 @@
       touched(); spin.zw -= push;
     } else if (event.key === " ") {
       touched(); paused = !paused;
+      document.dispatchEvent(new CustomEvent("cubepause", { detail: paused })); // ferma anche lo sfondo
       for (const key in spin) spin[key] = 0;
     } else if (event.key === "Enter") {
       touched(); homing = true;
