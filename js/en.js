@@ -68,5 +68,8 @@ window.EN = {
 
   /* Contatti */
   contactSay: "For an interview or a question, you’ll find me on LinkedIn.",
-  linkedin: "Open my LinkedIn profile"
+  linkedin: "Open my LinkedIn profile",
+  githubSay: "The code of my projects is on GitHub.",
+  github: "Open my GitHub profile",
+  githubNote: "Web development and more, starting with the code of this site."
 };

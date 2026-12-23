@@ -14,7 +14,7 @@ It is a static site of five pages, in Italian and English, written in plain HTML
 | Profile | `profilo.html` | Introduction, availability, skills and work experience |
 | Projects | `progetti.html` | Software projects (still being filled in) |
 | Education | `studi.html` | Degree, diploma and Cisco certifications |
-| Contact | `contatti.html` | LinkedIn profile and availability |
+| Contact | `contatti.html` | LinkedIn and GitHub profiles, and availability |
 
 Every page shares the same header, with the navigation and the language switch, and the same footer, with direct links to single sections and to related sites.
 
