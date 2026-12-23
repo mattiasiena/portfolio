@@ -4,13 +4,13 @@ Personal portfolio of [Mattia Siena](https://www.linkedin.com/in/mattia-siena-35
 
 It is a static site of five pages, in Italian and English, written in plain HTML, CSS and JavaScript. There is no framework, no dependency to install and no build step.
 
-![Home page: a sentence about the role Mattia is looking for on the left and a four-dimensional cube on the right, on a dark plum background](docs/home.jpg)
+![Home page: a sentence about the role Mattia is looking for on the left and a four-dimensional cube on the right, on a dark plum background with thin contour lines](docs/home.jpg)
 
 ## Pages
 
 | Page | File | What it contains |
 |---|---|---|
-| Home | `index.html` | The role Mattia is looking for, links to the profile and LinkedIn, and an interactive four-dimensional cube |
+| Home | `index.html` | The role Mattia is looking for, links to the profile and LinkedIn, and an interactive four-dimensional cube over slowly moving contour lines |
 | Profile | `profilo.html` | Introduction, availability, skills and work experience |
 | Projects | `progetti.html` | Software projects (still being filled in) |
 | Education | `studi.html` | Degree, diploma and Cisco certifications |
@@ -34,12 +34,22 @@ When the page opens, the figure grows one dimension at a time: point, line, squa
 | Turn | Drag | One finger | Arrow keys |
 | Move | Right button, or Shift and drag | Two fingers | Shift and arrow keys |
 | Turn through the fourth dimension | Wheel | Pinch | `+` and `-` |
-| Back to the centre | Double click | | Enter |
-| Stop or restart the idle motion | | | Space |
+| Back to its place | Double click | | Enter |
+| Stop or restart the idle motion, background included | | | Space |
 
 The wheel controls the cube only when the whole page fits in the window. Otherwise it scrolls, as usual.
 
 The code is in [`js/cube.js`](js/cube.js).
+
+## The contour lines
+
+The background looks like a topographic map whose terrain never stops changing. It fills the first screen of the home page; on the other pages it is fainter and sits only behind the title, away from the text.
+
+1. Three-dimensional Perlin noise gives a height to every point of a grid. Two dimensions are the screen, the third is time.
+2. The marching squares algorithm draws a line through the points at the same height, for 15 heights.
+3. The lines fade behind the menu and the text, so the words stay easy to read.
+
+The terrain changes slowly, so it is redrawn at most 30 times a second, and only while it is on screen. Moving to another page, it carries on from where it was. The code is in [`js/contours.js`](js/contours.js).
 
 ## Two languages
 
@@ -53,7 +63,7 @@ If an English entry is missing, the page keeps the Italian text and the browser 
 ## Accessibility
 
 - The cube and the rest of the site work from the keyboard, with visible focus.
-- With the system's reduced motion setting on, the cube moves only when the visitor moves it.
+- With the system's reduced motion setting on, the cube moves only when the visitor moves it and the background stays still.
 - The layout adapts to phones, tablets and desktops.
 
 ## Structure
@@ -64,10 +74,11 @@ If an English entry is missing, the page keeps the Italian text and the browser 
 ├── progetti.html     Projects
 ├── studi.html        Education
 ├── contatti.html     Contact
-├── css/style.css     Styles, with all colours at the top of the file
+├── css/style.css     Styles, with the page colours at the top of the file
 ├── js/main.js        Language switch, used by every page
 ├── js/en.js          English text
 ├── js/cube.js        Four-dimensional cube
+├── js/contours.js    Animated background, used by every page
 ├── favicon.svg
 └── docs/home.jpg     Screenshot used in this file
 ```
@@ -89,4 +100,4 @@ The fonts, Literata and Schibsted Grotesk, are loaded from Google Fonts. Without
 - **Text:** change the Italian in the HTML file and the English in `js/en.js`, under the same key.
 - **Header and footer:** they are repeated in each HTML file, so a new link has to be added to all five.
 - **Placeholders:** elements with `class="todo"` are waiting for real content. Replace the text in both languages, then remove the class.
-- **Colours:** they are the variables at the top of `css/style.css`.
+- **Colours:** page colours are the variables at the top of `css/style.css`. The cube and the contour lines have their own, in `js/cube.js` and `js/contours.js`.
