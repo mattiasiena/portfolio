@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!--
+  TESTI
+  - L'italiano si modifica qui, direttamente nell'HTML.
+  - L'inglese si modifica in js/en.js, alla stessa chiave (data-t="chiave").
+  - Header e footer sono uguali in tutte le pagine: se cambi un link, cambialo in ognuna.
+  - class="todo" indica un segnaposto da sostituire con il dato vero.
+-->
+<html lang="it" data-page="profilo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profilo, Mattia Siena</title>
+  <meta name="description" content="Mattia Siena studia informatica all’Università di Bari, conosce le reti Cisco e cerca un primo ruolo nel software o nelle reti.">
+  <meta name="theme-color" content="#121a21">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,300..500&family=Schibsted+Grotesk:wght@400..600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#contenuto" data-t="skip">Vai al contenuto</a>
+
+<header class="top">
+  <a class="name" href="index.html">Mattia Siena</a>
+  <nav aria-label="Pagine" data-t-label="navLabel">
+    <a href="profilo.html" aria-current="page" data-t="navProfile">Profilo</a>
+    <a href="progetti.html" data-t="navWork">Progetti</a>
+    <a href="studi.html" data-t="navStudy">Studi</a>
+    <a href="contatti.html" data-t="navContact">Contatti</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Lingua del sito" data-t-label="langLabel">
+    <button type="button" lang="it" data-lang="it" aria-pressed="true"><abbr title="Italiano">IT</abbr><span>Italiano</span></button>
+    <button type="button" lang="en" data-lang="en" aria-pressed="false"><abbr title="English">EN</abbr><span>English</span></button>
+  </div>
+</header>
+
+<main id="contenuto">
+  <div class="masthead">
+    <h1 data-t="navProfile">Profilo</h1>
+    <p data-t="role">Sviluppo software e reti</p>
+  </div>
+
+  <section class="block first" aria-label="Presentazione" data-t-label="introLabel">
+    <div class="entries">
+      <div class="entry">
+        <p class="say" data-t="say1">Studio informatica all’Università di Bari e scrivo codice in Java, Python e JavaScript.</p>
+        <p class="note" data-t="note1">Laurea triennale in Informatica e Tecnologie per la Produzione del Software. Fine prevista: settembre 2027.</p>
+      </div>
+      <div class="entry">
+        <p class="say" data-t="say2">Conosco anche le reti, grazie ai tre corsi Cisco CCNA.</p>
+        <p class="note" data-t="note2">Fondamenti di rete, switching, routing e wireless, sicurezza e automazione. Certificati del 2023 e del 2024.</p>
+      </div>
+      <div class="entry" id="disponibilita">
+        <p class="say" data-t="say3">Cerco un ruolo da cui iniziare, nello sviluppo software o nella gestione di reti.</p>
+        <p class="note" data-t="note3">Disponibilità immediata per part-time, stage o lavoro stagionale. A tempo pieno dopo la laurea.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="competenze" aria-labelledby="h-competenze">
+    <h2 id="h-competenze" data-t="skillsTitle">Competenze</h2>
+    <div class="entries">
+      <div class="entry">
+        <p class="say skills" data-t="skills">Java, JavaScript, Python, SQL, HTML, CSS, React&nbsp;Native, C&nbsp;e&nbsp;C++.</p>
+        <p class="note" data-t="tongues">Italiano madrelingua, inglese di base</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="lavoro" aria-labelledby="h-lavoro">
+    <h2 id="h-lavoro" data-t="jobTitle">Lavoro</h2>
+    <div class="entries">
+      <div class="entry">
+        <div>
+          <h3 data-t="jobName">Servizio ai tavoli, Chalet Dei Gourmet</h3>
+          <p data-t="jobWhat">Due stagioni estive tra sala, ordini e assistenza ai clienti, in un ristorante dai ritmi veloci. Mi hanno insegnato a lavorare in squadra, a comunicare e a reggere la pressione.</p>
+        </div>
+        <p class="note" data-t="jobWhen">Agosto e settembre, 2024 e 2025</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>
+    <p class="foot-name">Mattia Siena</p>
+    <p data-t="role">Sviluppo software e reti</p>
+  </div>
+  <nav aria-label="Altri collegamenti" data-t-label="footLabel">
+    <div>
+      <p class="foot-title" data-t="navProfile">Profilo</p>
+      <ul>
+        <li><a href="profilo.html#disponibilita" data-t="footAvail">Disponibilità</a></li>
+        <li><a href="profilo.html#competenze" data-t="skillsTitle">Competenze</a></li>
+        <li><a href="profilo.html#lavoro" data-t="jobTitle">Lavoro</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-title" data-t="navStudy">Studi</p>
+      <ul>
+        <li><a href="studi.html#formazione" data-t="footDegree">Laurea e diploma</a></li>
+        <li><a href="studi.html#certificazioni" data-t="ciscoTitle">Certificazioni Cisco</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-title" data-t="footOut">Altri siti</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/mattia-siena-354b94441" rel="me">LinkedIn</a></li>
+        <li><a href="https://www.uniba.it/" data-t="footUni">Università di Bari</a></li>
+        <li><a href="https://www.netacad.com/" lang="en">Cisco Networking Academy</a></li>
+      </ul>
+    </div>
+  </nav>
+</footer>
+
+<script src="js/en.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
