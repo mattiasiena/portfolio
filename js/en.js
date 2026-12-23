@@ -1,0 +1,71 @@
+/* Testi inglesi di tutte le pagine.
+   Ogni chiave corrisponde a un data-t (o data-t-label) nei file HTML. */
+window.EN = {
+  /* Titolo della scheda e descrizione per i motori di ricerca, pagina per pagina */
+  pages: {
+    index: ["Mattia Siena, software development and networks", "Portfolio of Mattia Siena, Bari, Italy: computer science studies, Cisco certifications, software projects and availability."],
+    profilo: ["Profile, Mattia Siena", "Mattia Siena studies computer science at the University of Bari, knows Cisco networking and is looking for a first role in software or networks."],
+    progetti: ["Projects, Mattia Siena", "Software projects by Mattia Siena: what they do, the technologies behind them and where to see them."],
+    studi: ["Education and certifications, Mattia Siena", "BSc in progress at the University of Bari, technical diploma and five Cisco certifications of Mattia Siena."],
+    contatti: ["Contact, Mattia Siena", "How to reach Mattia Siena for an interview, an internship or a question."]
+  },
+
+  /* Header e footer */
+  skip: "Skip to content",
+  navLabel: "Pages",
+  navProfile: "Profile",
+  navWork: "Projects",
+  navStudy: "Education",
+  navContact: "Contact",
+  langLabel: "Site language",
+  role: "Software development and networks",
+  footLabel: "More links",
+  footAvail: "Availability",
+  footDegree: "Degree and diploma",
+  footOut: "Other sites",
+  footUni: "University of Bari",
+
+  /* Home */
+  cubeLabel: "Four-dimensional cube. Arrow keys to turn it, Shift and arrows to move it, plus and minus for the fourth dimension, space to stop it, Enter to bring it back to the centre.",
+  hintMouse: "Drag to turn it, right button to move it, wheel for the fourth dimension",
+  hintTouch: "One finger to turn it, two to move it, pinch for the fourth dimension",
+
+  /* Profilo */
+  introLabel: "Introduction",
+  say1: "I study computer science at the University of Bari and write code in Java, Python and JavaScript.",
+  note1: "BSc in Computer Science and Software Production Technologies. Expected September 2027.",
+  say2: "I know networks too, thanks to the three Cisco CCNA courses.",
+  note2: "Networking fundamentals, switching, routing and wireless, security and automation. Certificates from 2023 and 2024.",
+  say3: "I’m looking for a role to start from, in software development or network management.",
+  note3: "Available now for part-time work, internships or seasonal work. Full-time after graduation.",
+  skillsTitle: "Skills",
+  skills: "Java, JavaScript, Python, SQL, HTML, CSS, React\u00a0Native, C\u00a0and\u00a0C++.",
+  tongues: "Italian (native), English (basic)",
+  jobTitle: "Work",
+  jobName: "Waiter, Chalet Dei Gourmet",
+  jobWhat: "Two summer seasons of table service, order-taking and customer support in a fast-paced restaurant. They taught me teamwork, communication and how to work under pressure.",
+  jobWhen: "August and September, 2024 and 2025",
+
+  /* Progetti */
+  p1Name: "[Name of the first project]",
+  p1What: "[What it does, for whom, and what your part was.]",
+  p1Note: "[Year, technologies, link]",
+  p2Name: "[Name of the second project]",
+  p2What: "[What it does, for whom, and what your part was.]",
+  p2Note: "[Year, technologies, link]",
+  p3Name: "[Name of the third project]",
+  p3What: "[What it does, for whom, and what your part was.]",
+  p3Note: "[Year, technologies, link]",
+
+  /* Studi */
+  degreeName: "Computer Science and Software Production Technologies",
+  degreeWhere: "BSc, University of Bari Aldo Moro",
+  degreeWhen: "In progress, expected September 2027",
+  diplomaName: "Technical diploma",
+  diplomaWhen: "July 2024, grade 84/100",
+  ciscoTitle: "Cisco certifications",
+
+  /* Contatti */
+  contactSay: "For an interview or a question, you’ll find me on LinkedIn.",
+  linkedin: "Open my LinkedIn profile"
+};
