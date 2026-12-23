@@ -1,0 +1,92 @@
+# Mattia Siena, portfolio
+
+Personal portfolio of [Mattia Siena](https://www.linkedin.com/in/mattia-siena-354b94441), a computer science student at the University of Bari working on software development and networks.
+
+It is a static site of five pages, in Italian and English, written in plain HTML, CSS and JavaScript. There is no framework, no dependency to install and no build step.
+
+![Home page: a four-dimensional cube on a dark blue background, between the navigation bar and the footer](docs/home.jpg)
+
+## Pages
+
+| Page | File | What it contains |
+|---|---|---|
+| Home | `index.html` | An interactive four-dimensional cube, and nothing else |
+| Profile | `profilo.html` | Introduction, availability, skills and work experience |
+| Projects | `progetti.html` | Software projects (still being filled in) |
+| Education | `studi.html` | Degree, diploma and Cisco certifications |
+| Contact | `contatti.html` | LinkedIn profile and availability |
+
+Every page shares the same header, with the navigation and the language switch, and the same footer, with direct links to single sections and to related sites.
+
+## The four-dimensional cube
+
+The home page shows a tesseract, the four-dimensional version of a cube: 16 vertices, 32 edges and 24 faces. It is computed, not a recorded animation:
+
+1. Each vertex has four coordinates: x, y, z and w.
+2. The orientation is a 4×4 matrix, updated by rotating in planes such as x–z or z–w.
+3. The figure is projected from four dimensions to three, then from three to the screen.
+4. The result is drawn on a 2D canvas. Colour shows the position along the fourth dimension: warm is near, cold is far.
+
+When the page opens, the figure grows one dimension at a time: point, line, square, cube, tesseract.
+
+| Action | Mouse | Touch | Keyboard |
+|---|---|---|---|
+| Turn | Drag | One finger | Arrow keys |
+| Move | Right button, or Shift and drag | Two fingers | Shift and arrow keys |
+| Turn through the fourth dimension | Wheel | Pinch | `+` and `-` |
+| Back to the centre | Double click | | Enter |
+| Stop or restart the idle motion | | | Space |
+
+The wheel controls the cube only when the whole page fits in the window. Otherwise it scrolls, as usual.
+
+The code is in [`js/cube.js`](js/cube.js).
+
+## Two languages
+
+- Italian text lives in the HTML files, so the site can be read even without JavaScript.
+- English text lives in [`js/en.js`](js/en.js). Each entry matches a `data-t` attribute in the HTML.
+- On the first visit the site follows the browser language: Italian if the browser is in Italian, English otherwise. After that it remembers the visitor's choice.
+- Adding `?lang=en` or `?lang=it` to an address opens the page in that language, which is handy for sharing.
+
+If an English entry is missing, the page keeps the Italian text and the browser console lists the missing key.
+
+## Accessibility
+
+- The cube and the rest of the site work from the keyboard, with visible focus.
+- With the system's reduced motion setting on, the cube moves only when the visitor moves it.
+- The layout adapts to phones, tablets and desktops.
+
+## Structure
+
+```
+├── index.html        Home
+├── profilo.html      Profile
+├── progetti.html     Projects
+├── studi.html        Education
+├── contatti.html     Contact
+├── css/style.css     Styles, with all colours at the top of the file
+├── js/main.js        Language switch, used by every page
+├── js/en.js          English text
+├── js/cube.js        Four-dimensional cube
+├── favicon.svg
+└── docs/home.jpg     Screenshot used in this file
+```
+
+## Run it locally
+
+```bash
+git clone https://github.com/mattiasiena/portfolio.git
+cd portfolio
+python -m http.server 4173
+```
+
+Then open <http://localhost:4173>. Any other static server works too.
+
+The fonts, Literata and Schibsted Grotesk, are loaded from Google Fonts. Without a connection the site falls back to system fonts.
+
+## Editing
+
+- **Text:** change the Italian in the HTML file and the English in `js/en.js`, under the same key.
+- **Header and footer:** they are repeated in each HTML file, so a new link has to be added to all five.
+- **Placeholders:** elements with `class="todo"` are waiting for real content. Replace the text in both languages, then remove the class.
+- **Colours:** they are the variables at the top of `css/style.css`.
