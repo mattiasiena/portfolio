@@ -93,7 +93,7 @@ python -m http.server 4173
 
 Then open <http://localhost:4173>. Any other static server works too.
 
-The fonts, Literata and Schibsted Grotesk, are loaded from Google Fonts. Without a connection the site falls back to system fonts.
+The font, JetBrains Mono, is loaded from Google Fonts. Without a connection the site falls back to a monospaced system font.
 
 ## Editing
 
