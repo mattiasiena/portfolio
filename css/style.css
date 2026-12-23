@@ -1,12 +1,12 @@
-/* Blu notte: un solo colore, dal fondo al testo. */
+/* Prugna: viola molto scuro dal fondo al testo, pesca per i link e per il cubo. */
 :root {
-  --paper: #121a21;
-  --deep: #0c1217;
-  --tint: #22303b;
-  --line: #2d3c48;
-  --mute: #9fb1bd;
-  --ink: #e4ebef;
-  --link: #a8cbe0;
+  --paper: #23172a;
+  --deep: #150d1a;
+  --tint: #38283f;
+  --line: #4a3653;
+  --mute: #c0adc3;
+  --ink: #f5ecf1;
+  --link: #f6c1a8;
 
   --serif: "Literata", "Iowan Old Style", Georgia, serif;
   --sans: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
@@ -52,14 +52,6 @@ a {
 a:hover { text-decoration-color: currentColor; }
 ::selection { background: var(--link); color: var(--paper); }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 1px; }
-
-.vh {
-  position: absolute;
-  width: 1px; height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 
 .skip {
   position: fixed; z-index: 20;
@@ -116,12 +108,38 @@ a:hover { text-decoration-color: currentColor; }
 .lang button[aria-pressed="true"] { color: var(--ink); text-decoration-color: currentColor; }
 .lang abbr { display: none; text-decoration: inherit; }
 
-/* ---------- Home: ipercubo ---------- */
+/* ---------- Home: frase a sinistra, ipercubo a destra ---------- */
 
-.home { display: flex; min-height: 300px; }
+/* Il cubo occupa tutta la zona, anche sotto la frase: così si può spostare ovunque. */
+.home {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 300px;
+}
+.intro {
+  grid-area: 1 / 1; z-index: 1;
+  align-self: center;
+  padding: 16px 0 16px var(--gutter);
+  pointer-events: none;
+}
+.intro > * { pointer-events: auto; }
+.intro h1 {
+  max-width: 13em;
+  font-size: clamp(2rem, min(3.75vw, 6.4vh), 3rem);
+  line-height: 1.24;
+  letter-spacing: -0.018em;
+}
+.intro-links {
+  display: flex; flex-wrap: wrap; gap: 0 28px;
+  width: fit-content;
+  margin-top: 20px;
+  font-family: var(--sans);
+}
+.intro-links a { display: inline-flex; align-items: center; min-height: 44px; }
+
 .cube {
   position: relative;
-  flex: 1;
+  grid-area: 1 / 1 / 2 / 3;
   overflow: hidden;
   cursor: grab;
   touch-action: none;
@@ -133,21 +151,18 @@ a:hover { text-decoration-color: currentColor; }
 .cube:focus-visible { outline-offset: -4px; }
 .cube canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-/* Le istruzioni spariscono al primo gesto */
+/* Dove sta il cubo finché nessuno lo sposta */
+.spot { position: absolute; inset: 0 0 0 50%; pointer-events: none; }
+
+/* L'istruzione sparisce al primo gesto */
 .hint {
-  position: absolute; inset: auto var(--gutter) 14px;
+  position: absolute; inset: auto 20px 14px;
   font: 400 0.9375rem/1.4 var(--sans);
   color: var(--mute);
   text-align: center;
-  pointer-events: none;
   transition: opacity 0.6s;
 }
 .hint.gone { opacity: 0; }
-.with-touch { display: none; }
-@media (pointer: coarse) {
-  .with-mouse { display: none; }
-  .with-touch { display: inline; }
-}
 
 /* ---------- Pagine interne: titolo, testo, nota a margine ---------- */
 
@@ -233,7 +248,10 @@ h2 + p, h3 + p { margin-top: 10px; max-width: 34em; color: var(--mute); }
   .lang abbr { display: inline; }
   .lang span { display: none; }
 
-  .home { min-height: 58svh; }
+  .home { grid-template-columns: minmax(0, 1fr); }
+  .intro { padding: 28px var(--gutter) 0; }
+  .cube { grid-area: 2 / 1; min-height: 58svh; }
+  .spot { inset: 0; }
   .foot nav { grid-template-columns: 1fr 1fr; }
   .foot li a { display: inline-block; padding: 4px 0; }
 }
