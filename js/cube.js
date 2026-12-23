@@ -63,7 +63,7 @@
   let offset = { x: 0, y: 0 };
   let homing = false;                 // sta tornando al centro
   let paused = false;
-  let drift = 1;                      // quanto conta il movimento spontaneo, da 0 a 1
+  let drift = calm.matches ? 0 : 1;   // quanto conta il movimento spontaneo, da 0 a 1
   let idle = 99;                      // secondi dall'ultimo gesto
   const spin = { xz: 0, yz: 0, xy: 0, xw: 0, zw: 0 }; // inerzia, radianti al secondo
   const planes = { xz: [X, Z], yz: [Y, Z], xy: [X, Y], xw: [X, W], zw: [Z, W] };
