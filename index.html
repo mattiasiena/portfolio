@@ -12,7 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mattia Siena, sviluppo software e reti</title>
   <meta name="description" content="Portfolio di Mattia Siena, Bari: studi di informatica, certificazioni Cisco, progetti software e disponibilità.">
-  <meta name="theme-color" content="#121a21">
+  <meta name="theme-color" content="#23172a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,15 +39,20 @@
 </header>
 
 <main id="contenuto" class="home">
-  <h1 class="vh">Mattia Siena</h1>
+  <div class="intro">
+    <h1 data-t="say3">Cerco un ruolo da cui iniziare, nello sviluppo software o nella gestione di reti.</h1>
+    <p class="intro-links">
+      <a href="profilo.html" data-t="homeProfile">Leggi il profilo</a>
+      <a href="https://www.linkedin.com/in/mattia-siena-354b94441" rel="me" data-t="homeLinkedin">Scrivimi su LinkedIn</a>
+    </p>
+  </div>
   <div class="cube" id="cube" tabindex="0" role="application"
        aria-label="Cubo a quattro dimensioni. Frecce per girarlo, Maiuscole e frecce per spostarlo, più e meno per la quarta dimensione, spazio per fermarlo, Invio per riportarlo al centro."
        data-t-label="cubeLabel">
     <canvas></canvas>
-    <p class="hint" id="hint" aria-hidden="true">
-      <span class="with-mouse" data-t="hintMouse">Trascina per girarlo, tasto destro per spostarlo, rotella per la quarta dimensione</span>
-      <span class="with-touch" data-t="hintTouch">Un dito per girarlo, due per spostarlo, pizzica per la quarta dimensione</span>
-    </p>
+    <div class="spot" id="spot">
+      <p class="hint" id="hint" aria-hidden="true" data-t="hint">Trascina per girarlo</p>
+    </div>
   </div>
 </main>
 

@@ -4,13 +4,13 @@ Personal portfolio of [Mattia Siena](https://www.linkedin.com/in/mattia-siena-35
 
 It is a static site of five pages, in Italian and English, written in plain HTML, CSS and JavaScript. There is no framework, no dependency to install and no build step.
 
-![Home page: a four-dimensional cube on a dark blue background, between the navigation bar and the footer](docs/home.jpg)
+![Home page: a sentence about the role Mattia is looking for on the left and a four-dimensional cube on the right, on a dark plum background](docs/home.jpg)
 
 ## Pages
 
 | Page | File | What it contains |
 |---|---|---|
-| Home | `index.html` | An interactive four-dimensional cube, and nothing else |
+| Home | `index.html` | The role Mattia is looking for, links to the profile and LinkedIn, and an interactive four-dimensional cube |
 | Profile | `profilo.html` | Introduction, availability, skills and work experience |
 | Projects | `progetti.html` | Software projects (still being filled in) |
 | Education | `studi.html` | Degree, diploma and Cisco certifications |
@@ -25,7 +25,7 @@ The home page shows a tesseract, the four-dimensional version of a cube: 16 vert
 1. Each vertex has four coordinates: x, y, z and w.
 2. The orientation is a 4×4 matrix, updated by rotating in planes such as x–z or z–w.
 3. The figure is projected from four dimensions to three, then from three to the screen.
-4. The result is drawn on a 2D canvas. Colour shows the position along the fourth dimension: warm is near, cold is far.
+4. The result is drawn on a 2D canvas. Colour shows the position along the fourth dimension: peach is near, violet is far.
 
 When the page opens, the figure grows one dimension at a time: point, line, square, cube, tesseract.
 

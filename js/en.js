@@ -27,10 +27,11 @@ window.EN = {
 
   /* Home */
   cubeLabel: "Four-dimensional cube. Arrow keys to turn it, Shift and arrows to move it, plus and minus for the fourth dimension, space to stop it, Enter to bring it back to the centre.",
-  hintMouse: "Drag to turn it, right button to move it, wheel for the fourth dimension",
-  hintTouch: "One finger to turn it, two to move it, pinch for the fourth dimension",
+  hint: "Drag to turn it",
+  homeProfile: "Read my profile",
+  homeLinkedin: "Message me on LinkedIn",
 
-  /* Profilo */
+  /* Profilo (say3 è anche la frase della home) */
   introLabel: "Introduction",
   say1: "I study computer science at the University of Bari and write code in Java, Python and JavaScript.",
   note1: "BSc in Computer Science and Software Production Technologies. Expected September 2027.",

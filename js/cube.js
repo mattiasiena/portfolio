@@ -4,6 +4,7 @@
 (() => {
   const stage = document.getElementById("cube");
   const canvas = stage.querySelector("canvas");
+  const spot = document.getElementById("spot"); // la zona in cui il cubo sta a riposo
   const hint = document.getElementById("hint");
   const ctx = canvas.getContext("2d");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -60,7 +61,8 @@
   /* ---------- Stato ---------- */
 
   let width = 0, height = 0, scale = 1;
-  let offset = { x: 0, y: 0 };
+  let home = { x: 0, y: 0 };          // centro della zona di riposo
+  let offset = { x: 0, y: 0 };        // spostamento da quel centro
   let homing = false;                 // sta tornando al centro
   let paused = false;
   let drift = calm.matches ? 0 : 1;   // quanto conta il movimento spontaneo, da 0 a 1
@@ -78,15 +80,15 @@
 
   /* ---------- Disegno ---------- */
 
-  // Il colore indica la posizione nella quarta dimensione: freddo lontano, caldo vicino.
-  const FAR = [72, 112, 142], NEAR = [244, 234, 221];
+  // Il colore indica la posizione nella quarta dimensione: viola lontano, pesca vicino.
+  const FAR = [134, 94, 158], NEAR = [255, 216, 192];
   const tone = (w) => Math.min(1, Math.max(0, (w + 1.5) / 3));
   const paint = (t, alpha) => `rgb(${FAR.map((v, i) => Math.round(v + (NEAR[i] - v) * t)).join(" ")} / ${alpha.toFixed(3)})`;
 
   function draw() {
     ctx.clearRect(0, 0, width, height);
     const size = [grown(X), grown(Y), grown(Z), grown(W)];
-    const cx = width / 2 + offset.x, cy = height / 2 + offset.y;
+    const cx = home.x + offset.x, cy = home.y + offset.y;
 
     const points = vertices.map((v) => {
       const p = pose.map((row) => row.reduce((sum, r, k) => sum + r * v[k] * size[k], 0));
@@ -105,7 +107,7 @@
       face.forEach((i, k) => ctx[k ? "lineTo" : "moveTo"](points[i].x, points[i].y));
       ctx.closePath();
       const t = middle(face, "t");
-      ctx.fillStyle = paint(t, 0.028 + 0.034 * t);
+      ctx.fillStyle = paint(t, 0.03 + 0.045 * t);
       ctx.fill();
     }
 
@@ -114,10 +116,10 @@
     for (const [i, j] of byDepth(edges)) {
       const a = points[i], b = points[j];
       const line = ctx.createLinearGradient(a.x, a.y, b.x + 0.01, b.y);
-      line.addColorStop(0, paint(a.t, 0.5 + 0.5 * a.t));
-      line.addColorStop(1, paint(b.t, 0.5 + 0.5 * b.t));
+      line.addColorStop(0, paint(a.t, 0.55 + 0.45 * a.t));
+      line.addColorStop(1, paint(b.t, 0.55 + 0.45 * b.t));
       ctx.strokeStyle = line;
-      ctx.lineWidth = Math.max(0.9, 1.35 * unit * (a.near + b.near) / 2);
+      ctx.lineWidth = Math.max(0.9, 1.4 * unit * (a.near + b.near) / 2);
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
@@ -191,9 +193,10 @@
   }
 
   function shift(dx, dy) {
-    const limit = (value, room) => Math.min(room, Math.max(-room, value));
-    offset.x = limit(offset.x + dx, Math.max(0, width / 2 - 40));
-    offset.y = limit(offset.y + dy, Math.max(0, height / 2 - 40));
+    // Il centro del cubo resta sempre ad almeno 40 pixel dai bordi.
+    const limit = (value, start, room) => Math.max(40 - start, Math.min(room - 40 - start, value));
+    offset.x = limit(offset.x + dx, home.x, width);
+    offset.y = limit(offset.y + dy, home.y, height);
   }
 
   // Applica subito la rotazione e ne ricorda la velocità, per l'inerzia al rilascio.
@@ -302,7 +305,8 @@
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    scale = Math.min(width, height) * 0.5 / REACH;
+    home = { x: spot.offsetLeft + spot.clientWidth / 2, y: spot.offsetTop + spot.clientHeight / 2 };
+    scale = Math.min(spot.clientWidth, spot.clientHeight) * 0.5 / REACH;
     shift(0, 0);
     draw();
   }
