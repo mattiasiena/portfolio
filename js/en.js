@@ -25,7 +25,8 @@ window.EN = {
   footOut: "Other sites",
 
   /* Home */
-  cubeLabel: "Four-dimensional cube. Arrow keys to turn it, Shift and arrows to move it, plus and minus for the fourth dimension, space to stop it, Enter to bring it back to the centre.",
+  cubeLabel: "Four-dimensional cube",
+  cubeHelp: "Arrow keys to turn it, Shift and arrows to move it, plus and minus for the fourth dimension, space to stop it, Enter to bring it back to the centre.",
   hint: "Drag to turn it",
   homeProfile: "Read my profile",
   homeLinkedin: "Message me on LinkedIn",

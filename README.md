@@ -29,6 +29,8 @@ The home page shows a tesseract, the four-dimensional version of a cube: 16 vert
 
 When the page opens, the figure grows one dimension at a time: point, line, square, cube, tesseract.
 
+On computers and tablets it can be turned and moved:
+
 | Action | Mouse | Touch | Keyboard |
 |---|---|---|---|
 | Turn | Drag | One finger | Arrow keys |
@@ -38,6 +40,10 @@ When the page opens, the figure grows one dimension at a time: point, line, squa
 | Stop or restart the idle motion, background included | | | Space |
 
 The wheel controls the cube only when the whole page fits in the window. Otherwise it scrolls, as usual.
+
+On phones the cube is only there to be watched: it moves by itself, and a finger on it scrolls the page. A phone is a touch screen up to 720 pixels wide, or up to 500 pixels high when held sideways.
+
+If the device asks for reduced motion, the cube stays still.
 
 The code is in [`js/cube.js`](js/cube.js).
 
