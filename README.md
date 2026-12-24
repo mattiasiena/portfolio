@@ -16,7 +16,7 @@ It is a static site of five pages, in Italian and English, written in plain HTML
 | Education | `studi.html` | Degree, diploma and Cisco certifications |
 | Contact | `contatti.html` | LinkedIn and GitHub profiles, and availability |
 
-Every page shares the same header, with the link to the home page, the navigation and the language switch, and the same footer, with direct links to single sections and to related sites.
+Every page shares the same header, with the link to the home page, the navigation and the language switch, and the same footer, with direct links to single sections and to the LinkedIn and GitHub profiles.
 
 ## The four-dimensional cube
 
@@ -100,5 +100,5 @@ The font, JetBrains Mono, is loaded from Google Fonts. Without a connection the 
 - **Text:** change the Italian in the HTML file and the English in `js/en.js`, under the same key.
 - **Header and footer:** they are repeated in each HTML file, so a new link has to be added to all five.
 - **Projects:** each one is an `<article>` in `progetti.html`. To add another, copy the first and give its texts new keys, in `js/en.js` too.
-- **Text size:** every page uses the same size, the `--text` variable at the top of `css/style.css`. Only the main titles are larger and the notes (`class="note"`) smaller.
+- **Text size:** every page uses the same size, the `--text` variable at the top of `css/style.css`. Only the main titles are larger and the notes (`class="note"`) smaller. Headings in the left column (`h2`) stand out by weight: they are bold, like the page titles.
 - **Colours:** page colours are the variables at the top of `css/style.css`. The cube and the contour lines have their own, in `js/cube.js` and `js/contours.js`.

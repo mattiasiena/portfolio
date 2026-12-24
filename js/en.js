@@ -23,7 +23,6 @@ window.EN = {
   footAvail: "Availability",
   footDegree: "Degree and diploma",
   footOut: "Other sites",
-  footUni: "University of Bari",
 
   /* Home */
   cubeLabel: "Four-dimensional cube. Arrow keys to turn it, Shift and arrows to move it, plus and minus for the fourth dimension, space to stop it, Enter to bring it back to the centre.",
