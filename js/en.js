@@ -48,9 +48,10 @@ window.EN = {
   jobWhen: "August and September, 2024 and 2025",
 
   /* Progetti */
-  p1What: "A Windows app that keeps events, deadlines and reminders in one calendar. Reminders arrive even when the window is closed, and the data stays on your computer.",
+  p1What: "A Windows and Linux app that keeps events, deadlines and reminders in one calendar. Reminders arrive even when the window is closed, and the data stays on your computer.",
   p1Note: "2026. TypeScript, Electron, React and SQLite. Interface in Italian.",
-  p1Get: "Download for Windows",
+  p1Windows: "Download for Windows",
+  p1Linux: "Download for Linux",
 
   /* Studi */
   degreeName: "Computer Science and Software Production Technologies",
