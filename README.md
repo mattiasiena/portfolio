@@ -4,19 +4,19 @@ Personal portfolio of [Mattia Siena](https://www.linkedin.com/in/mattia-siena-35
 
 It is a static site of five pages, in Italian and English, written in plain HTML, CSS and JavaScript. There is no framework, no dependency to install and no build step.
 
-![Home page: a sentence about the role Mattia is looking for on the left and a four-dimensional cube on the right, on a dark plum background with thin contour lines](docs/home.jpg)
+![Home page: the name Mattia Siena and a sentence about the role on the left and a four-dimensional cube on the right, on a dark plum background with thin contour lines](docs/home.jpg)
 
 ## Pages
 
 | Page | File | What it contains |
 |---|---|---|
-| Home | `index.html` | The role Mattia is looking for, links to the profile and LinkedIn, and an interactive four-dimensional cube over slowly moving contour lines |
+| Home | `index.html` | Name, the role Mattia is looking for, links to the profile and LinkedIn, and an interactive four-dimensional cube over slowly moving contour lines |
 | Profile | `profilo.html` | Introduction, availability, skills and work experience |
-| Projects | `progetti.html` | Software projects (still being filled in) |
+| Projects | `progetti.html` | Software projects: Calendario, a desktop calendar for Windows |
 | Education | `studi.html` | Degree, diploma and Cisco certifications |
 | Contact | `contatti.html` | LinkedIn and GitHub profiles, and availability |
 
-Every page shares the same header, with the navigation and the language switch, and the same footer, with direct links to single sections and to related sites.
+Every page shares the same header, with the link to the home page, the navigation and the language switch, and the same footer, with direct links to single sections and to related sites.
 
 ## The four-dimensional cube
 
@@ -99,5 +99,6 @@ The font, JetBrains Mono, is loaded from Google Fonts. Without a connection the 
 
 - **Text:** change the Italian in the HTML file and the English in `js/en.js`, under the same key.
 - **Header and footer:** they are repeated in each HTML file, so a new link has to be added to all five.
-- **Placeholders:** elements with `class="todo"` are waiting for real content. Replace the text in both languages, then remove the class.
+- **Projects:** each one is an `<article>` in `progetti.html`. To add another, copy the first and give its texts new keys, in `js/en.js` too.
+- **Text size:** every page uses the same size, the `--text` variable at the top of `css/style.css`. Only the main titles are larger and the notes (`class="note"`) smaller.
 - **Colours:** page colours are the variables at the top of `css/style.css`. The cube and the contour lines have their own, in `js/cube.js` and `js/contours.js`.
