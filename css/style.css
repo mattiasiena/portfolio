@@ -158,6 +158,9 @@ a:hover { text-decoration-color: currentColor; }
 .cube.turning { cursor: grabbing; }
 .cube.moving { cursor: move; }
 .cube:focus-visible { outline-offset: -4px; }
+/* Sui telefoni (classe messa da js/cube.js) si guarda soltanto: il dito fa scorrere la pagina */
+.cube.solo { pointer-events: none; }
+.cube.solo .hint { display: none; }
 .cube canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* Dove sta il cubo finché nessuno lo sposta */

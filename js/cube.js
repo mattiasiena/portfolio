@@ -8,6 +8,8 @@
   const hint = document.getElementById("hint");
   const ctx = canvas.getContext("2d");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  // Telefono: schermo tattile stretto, oppure basso quando è in orizzontale.
+  const phone = matchMedia("(any-pointer: coarse) and (max-width: 720px), (any-pointer: coarse) and (max-height: 500px)");
 
   const X = 0, Y = 1, Z = 2, W = 3;
   const EYE_4D = 4;     // distanza dell'occhio lungo la quarta dimensione
@@ -297,6 +299,25 @@
     event.preventDefault();
   });
 
+  /* ---------- Telefono: il cubo si muove da solo e non si può toccare ---------- */
+
+  function setMode() {
+    const solo = phone.matches;
+    stage.classList.toggle("solo", solo); // il CSS toglie i gesti e l'istruzione
+    stage.setAttribute("role", solo ? "img" : "application");
+    if (solo) {
+      stage.removeAttribute("tabindex");
+      stage.removeAttribute("aria-describedby");
+      pointers.clear();
+      stage.classList.remove("moving", "turning");
+      homing = true; // se era stato spostato torna al suo posto
+    } else {
+      stage.tabIndex = 0;
+      stage.setAttribute("aria-describedby", "cube-help");
+    }
+    wake();
+  }
+
   /* ---------- Avvio ---------- */
 
   function fit() {
@@ -315,6 +336,7 @@
   try { if (sessionStorage.getItem("cube")) hint.classList.add("gone"); } catch { /* memoria non disponibile */ }
   new ResizeObserver(fit).observe(stage);
   calm.addEventListener("change", wake);
+  phone.addEventListener("change", setMode);
   fit();
-  wake();
+  setMode();
 })();
