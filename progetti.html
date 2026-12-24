@@ -43,21 +43,20 @@
     <h1 data-t="navWork">Progetti</h1>
   </div>
 
-  <!-- Un progetto = un <article>. Per aggiungerne uno copia il primo e usa chiavi nuove
+  <!-- Un progetto = un <article>: titolo a sinistra, descrizione e nota a destra.
+       Per aggiungerne uno copia il primo, lascia solo class="block" e usa chiavi nuove
        (p2What, p2Note, p2Get), da scrivere anche in js/en.js. L'id serve al link nel footer.
-       Se vuoi un'immagine, sotto il testo:
+       Se vuoi un'immagine, sotto class="entry":
        <img class="shot" src="img/nome.jpg" alt="descrizione" width="1280" height="800"> -->
-  <div class="block first">
+  <article class="block first" id="calendario">
+    <h2><a href="https://github.com/mattiasiena/P1_calender" lang="it">Calendario</a></h2>
     <div class="entries">
-      <article class="entry" id="calendario">
-        <div>
-          <h2><a href="https://github.com/mattiasiena/P1_calender" lang="it">Calendario</a></h2>
-          <p data-t="p1What">App per Windows che raccoglie in un calendario impegni, scadenze e promemoria. Gli avvisi arrivano anche a finestra chiusa e i dati restano sul computer.</p>
-        </div>
+      <div class="entry">
+        <p class="say" data-t="p1What">App per Windows che raccoglie in un calendario impegni, scadenze e promemoria. Gli avvisi arrivano anche a finestra chiusa e i dati restano sul computer.</p>
         <p class="note"><span data-t="p1Note">2026. TypeScript, Electron, React e SQLite.</span> <a href="https://github.com/mattiasiena/P1_calender/releases/latest" data-t="p1Get">Scarica per Windows</a></p>
-      </article>
+      </div>
     </div>
-  </div>
+  </article>
 </main>
 
 <footer class="foot">
@@ -78,7 +77,6 @@
       <p class="foot-title" data-t="navWork">Progetti</p>
       <ul>
         <li><a href="progetti.html#calendario" lang="it">Calendario</a></li>
-        <li><a href="progetti.html" data-t="footWork">Tutti i progetti</a></li>
       </ul>
     </div>
     <div>

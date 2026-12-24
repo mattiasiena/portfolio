@@ -21,7 +21,6 @@ window.EN = {
   role: "Software development and networks",
   footLabel: "More links",
   footAvail: "Availability",
-  footWork: "All projects",
   footDegree: "Degree and diploma",
   footOut: "Other sites",
   footUni: "University of Bari",
