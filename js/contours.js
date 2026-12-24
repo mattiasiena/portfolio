@@ -5,6 +5,7 @@
   const canvas = document.getElementById("contours");
   const words = document.querySelector(".intro, .masthead");
   const title = words.querySelector("h1");
+  const start = words.querySelector(".intro-name") || title;   // la prima riga di testo
   const ctx = canvas.getContext("2d");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -162,13 +163,14 @@
     field = new Float32Array(columns * rows);
 
     const page = canvas.getBoundingClientRect(), text = title.getBoundingClientRect(), all = words.getBoundingClientRect();
+    const top = start.getBoundingClientRect().top;
     origin = page.top + scrollY;
     const under = -canvas.offsetTop;   // quanto lo sfondo sale dietro all'header
     const wide = Math.min(text.width, width * 0.4 + 60);
-    const high = all.bottom - text.top;
+    const high = all.bottom - top;
     quiet = {
       top: under * 1.5,
-      x: text.left - page.left + wide * 0.44, y: text.top - page.top + high / 2,
+      x: text.left - page.left + wide * 0.44, y: top - page.top + high / 2,
       rx: wide * 0.86, ry: high * 0.86
     };
     draw();

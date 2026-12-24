@@ -21,6 +21,7 @@ window.EN = {
   role: "Software development and networks",
   footLabel: "More links",
   footAvail: "Availability",
+  footWork: "All projects",
   footDegree: "Degree and diploma",
   footOut: "Other sites",
   footUni: "University of Bari",
@@ -48,15 +49,9 @@ window.EN = {
   jobWhen: "August and September, 2024 and 2025",
 
   /* Progetti */
-  p1Name: "[Name of the first project]",
-  p1What: "[What it does, for whom, and what your part was.]",
-  p1Note: "[Year, technologies, link]",
-  p2Name: "[Name of the second project]",
-  p2What: "[What it does, for whom, and what your part was.]",
-  p2Note: "[Year, technologies, link]",
-  p3Name: "[Name of the third project]",
-  p3What: "[What it does, for whom, and what your part was.]",
-  p3Note: "[Year, technologies, link]",
+  p1What: "A Windows app that keeps events, deadlines and reminders in one calendar. Reminders arrive even when the window is closed, and the data stays on your computer.",
+  p1Note: "2026. TypeScript, Electron, React and SQLite. Interface in Italian.",
+  p1Get: "Download for Windows",
 
   /* Studi */
   degreeName: "Computer Science and Software Production Technologies",
