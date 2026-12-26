@@ -13,7 +13,7 @@ It is a static site of five pages, in Italian and English, written in plain HTML
 | Home | `index.html` | Name, the role Mattia is looking for, links to the profile and LinkedIn, and an interactive four-dimensional cube over slowly moving contour lines |
 | Profile | `profilo.html` | Introduction, availability, skills and work experience |
 | Projects | `progetti.html` | Software projects: Calendario, a desktop calendar for Windows and Linux, and Puniscici, a party card game for the browser |
-| Education | `studi.html` | Degree, diploma and Cisco certifications |
+| Education | `studi.html` | Degree, diploma and Cisco certificates |
 | Contact | `contatti.html` | LinkedIn and GitHub profiles, and availability |
 
 Every page shares the same header, with the link to the home page, the navigation and the language switch, and the same footer, with direct links to single sections and to the LinkedIn and GitHub profiles.
