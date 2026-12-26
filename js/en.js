@@ -54,7 +54,6 @@ window.EN = {
   p1Linux: "Download for Linux",
   p2What: "A card game for adult game nights, for 2 to 20 players sharing one phone. Each turn you draw a dare, and whoever fails it gets a penalty. It opens in the browser and can be installed as an app.",
   p2Note: "2026. HTML, CSS and JavaScript, no libraries. Works offline too. Interface in Italian.",
-  p2Site: "Open the game",
   p2Code: "Code on GitHub",
 
   /* Studi */
