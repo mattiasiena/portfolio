@@ -1,12 +1,13 @@
 /* Sfondo animato: curve di livello, come su una carta topografica.
    Un rilievo morbido cambia forma lentamente; le linee uniscono i punti alla stessa altezza.
-   Nella home occupa tutta la prima schermata, nelle altre sezioni sta solo dietro al titolo. */
+   Nella home occupa tutta la prima schermata; tra una sezione e l'altra è più tenue e si spegne dove comincia il testo. */
 (() => {
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
   const CELL = 10;        // passo della griglia, in pixel: più piccolo, linee più morbide
   const SPEED = 0.07;     // quanto in fretta cambia il rilievo
   const FRAME = 1 / 30;   // il movimento è lento: bastano 30 disegni al secondo
+  const SPARE = 160;      // quanto disegnare oltre i bordi dello schermo, per quando si scorre in fretta
   const LEVELS = Array.from({ length: 15 }, (_, n) => 0.15 + n * 0.05);
   const THIN = "rgb(192 158 206 / 0.17)", BOLD = "rgb(236 184 176 / 0.3)"; // una linea ogni cinque è più chiara
 
@@ -67,22 +68,35 @@
     let field = new Float32Array(0);
     let quiet = null;       // zone dei testi, dove lo sfondo si attenua
     let origin = 0;         // distanza dello sfondo dall'inizio della pagina
+    let shift = 0;          // la griglia parte dallo stesso punto in tutti gli sfondi: dove si incrociano le linee coincidono
 
-    function draw() {
+    // Mentre si muove si ridisegna solo la parte sullo schermo; da fermo (whole) tutto lo sfondo.
+    function draw(whole) {
+      const view = scrollY - origin + shift;
+      const first = whole ? 0 : Math.max(0, Math.floor((view - SPARE) / CELL));
+      const end = whole ? rows : Math.min(rows, Math.ceil((view + innerHeight + SPARE) / CELL) + 1);
+      if (end - first < 2) return;
+
       const z = time * SPEED + 3.2;
-      for (let y = 0, i = 0; y < rows; y++) {
+      for (let y = first, i = first * columns; y < end; y++) {
         for (let x = 0; x < columns; x++, i++) {
-          const px = x * CELL, py = y * CELL + origin;
+          const px = x * CELL, py = y * CELL - shift + origin;
           field[i] = height(px / 310 + 7.3, py / 310 + 3.6, z) * 0.86 + height(px / 170 + 40.2, py / 170 + 9.7, z * 1.2) * 0.14;
         }
       }
 
-      ctx.clearRect(0, 0, width, tall);
+      const from = first ? Math.round(first * CELL - shift) : 0;
+      const to = end < rows ? Math.round((end - 1) * CELL - shift) : tall;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, from, width, to - from);
+      ctx.clip();
+      ctx.clearRect(0, from, width, to - from);
       ctx.lineCap = "round";
       LEVELS.forEach((level, n) => {
         const bold = n % 5 === 2;
         ctx.beginPath();
-        for (let y = 0; y < rows - 1; y++) {
+        for (let y = first; y < end - 1; y++) {
           for (let x = 0; x < columns - 1; x++) {
             const i = y * columns + x;
             const a = field[i], b = field[i + 1], c = field[i + columns + 1], d = field[i + columns];
@@ -91,7 +105,7 @@
               const side = cuts[k];
               const across = side === TOP ? (level - a) / (b - a) : side === BOTTOM ? (level - d) / (c - d) : side === RIGHT ? 1 : 0;
               const down = side === LEFT ? (level - a) / (d - a) : side === RIGHT ? (level - b) / (c - b) : side === BOTTOM ? 1 : 0;
-              ctx[k % 2 ? "lineTo" : "moveTo"]((x + across) * CELL, (y + down) * CELL);
+              ctx[k % 2 ? "lineTo" : "moveTo"]((x + across) * CELL, (y + down) * CELL - shift);
             }
           }
         }
@@ -100,6 +114,7 @@
         ctx.stroke();
       });
       hush();
+      ctx.restore();
     }
 
     // Attenua le linee dietro al menu, alla frase e ai link, così i testi si leggono bene.
@@ -129,13 +144,14 @@
       canvas.height = Math.round(tall * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       columns = Math.ceil(width / CELL) + 1;
-      rows = Math.ceil(tall / CELL) + 1;
+      rows = Math.ceil(tall / CELL) + 2;
       field = new Float32Array(columns * rows);
 
       const page = canvas.getBoundingClientRect(), text = title.getBoundingClientRect(), all = words.getBoundingClientRect();
       const top = start.getBoundingClientRect().top;
       origin = page.top + scrollY;
-      const under = -canvas.offsetTop;   // quanto lo sfondo sale dietro all'header
+      shift = ((origin % CELL) + CELL) % CELL;
+      const under = canvas.closest(".home") ? -canvas.offsetTop : 0;   // quanto lo sfondo sale dietro all'header
       const wide = Math.min(text.width, width * 0.4 + 60);
       const high = all.bottom - top;
       quiet = {
@@ -143,7 +159,7 @@
         x: text.left - page.left + wide * 0.44, y: top - page.top + high / 2,
         rx: wide * 0.86, ry: high * 0.86
       };
-      draw();
+      draw(true);
     }
 
     const resized = new ResizeObserver(fit);
@@ -175,7 +191,8 @@
 
   function play() {
     cancelAnimationFrame(frame);
-    if (calm.matches || paused || !shown().length) return;
+    if (calm.matches || paused) return sheets.forEach((one) => one.draw(true));
+    if (!shown().length) return;
     last = performance.now();
     frame = requestAnimationFrame(step);
   }

@@ -76,13 +76,13 @@ The code is in [`js/cube.js`](js/cube.js).
 
 ## The contour lines
 
-The background looks like a topographic map whose terrain never stops changing. It fills the first screen; in the other sections it is fainter and sits only behind the title, away from the text.
+The background looks like a topographic map whose terrain never stops changing. It fills the first screen. Between one section and the next it is fainter: it fades in at the end of the first, passes behind the title of the second and fades out where its text begins. The length of the fades is set at the top of `css/style.css` (`--blend` and `--fade`).
 
 1. Three-dimensional Perlin noise gives a height to every point of a grid. Two dimensions are the screen, the third is time.
 2. The marching squares algorithm draws a line through the points at the same height, for 15 heights.
 3. The lines fade behind the menu and the text, so the words stay easy to read.
 
-The terrain changes slowly, so it is redrawn at most 30 times a second, and only where it is on screen. It is a single terrain, shared by the whole page. The code is in [`js/contours.js`](js/contours.js).
+The terrain changes slowly, so it is redrawn at most 30 times a second, and only the part on screen. It is a single terrain, shared by the whole page. The code is in [`js/contours.js`](js/contours.js).
 
 ## Two languages
 

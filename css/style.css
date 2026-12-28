@@ -23,6 +23,17 @@
   --lead: clamp(48px, 7vw, 112px);   /* tra il titolo della sezione e il testo */
   --head: 64px;                      /* altezza dell'header */
 
+  /* Sfondo animato: quanto è lunga la sfumatura tra una sezione e l'altra (--blend) e quella verso il testo (--fade).
+     Le due curve partono e arrivano piano; la seconda è la prima al contrario, così dove si incrociano la somma è costante. */
+  --blend: clamp(200px, 22vw, 340px);
+  --fade: calc(var(--lead) + var(--blend) * 0.6 + 40px);
+  --rise: transparent 0, rgb(0 0 0 / 0.06) calc(var(--blend) * 0.15), rgb(0 0 0 / 0.22) calc(var(--blend) * 0.3), rgb(0 0 0 / 0.5) calc(var(--blend) * 0.5),
+    rgb(0 0 0 / 0.78) calc(var(--blend) * 0.7), rgb(0 0 0 / 0.94) calc(var(--blend) * 0.85), #000 var(--blend);
+  --fall: #000 calc(100% - var(--blend)), rgb(0 0 0 / 0.94) calc(100% - var(--blend) * 0.85), rgb(0 0 0 / 0.78) calc(100% - var(--blend) * 0.7), rgb(0 0 0 / 0.5) calc(100% - var(--blend) * 0.5),
+    rgb(0 0 0 / 0.22) calc(100% - var(--blend) * 0.3), rgb(0 0 0 / 0.06) calc(100% - var(--blend) * 0.15), transparent 100%;
+  --settle: #000 calc(100% - var(--fade)), rgb(0 0 0 / 0.94) calc(100% - var(--fade) * 0.85), rgb(0 0 0 / 0.78) calc(100% - var(--fade) * 0.7), rgb(0 0 0 / 0.5) calc(100% - var(--fade) * 0.5),
+    rgb(0 0 0 / 0.22) calc(100% - var(--fade) * 0.3), rgb(0 0 0 / 0.06) calc(100% - var(--fade) * 0.15), transparent 100%;
+
   color-scheme: dark;
 }
 
@@ -42,7 +53,7 @@ body {
   color: var(--ink);
   background: var(--paper);
 }
-main { flex: 1; font-size: var(--text); line-height: 1.5; letter-spacing: -0.025em; }
+main { flex: 1; isolation: isolate; font-size: var(--text); line-height: 1.5; letter-spacing: -0.025em; }
 
 h1, h2, h3, h4, .say { text-wrap: balance; }
 /* I titoli risaltano per il peso, non per la grandezza: h3 sono quelli nella colonna a sinistra */
@@ -87,6 +98,16 @@ a:hover { text-decoration-color: currentColor; }
 }
 /* In cima alla pagina lo sfondo animato si vede anche dietro all'header (classe messa da js/contours.js) */
 .at-top .top { background-color: transparent; }
+/* Appena sotto, testi e linee svaniscono invece di essere tagliati */
+.top::after {
+  content: "";
+  position: absolute; inset: 100% 0 auto;
+  height: 28px;
+  background: linear-gradient(var(--paper), transparent);
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.at-top .top::after { opacity: 0; }
 .top a, .lang button {
   display: inline-flex; align-items: center;
   min-height: 44px;
@@ -127,7 +148,7 @@ a:hover { text-decoration-color: currentColor; }
 .menu.open .menu-button svg { transform: rotate(180deg); }
 
 .menu-list {
-  position: absolute; top: calc(100% + 6px); left: -25px;   /* le voci stanno sotto la parola Menu */
+  position: absolute; z-index: 1; top: calc(100% + 6px); left: -25px;   /* le voci stanno sotto la parola Menu */
   width: 180px; max-height: calc(100svh - var(--head) - 16px);
   padding: 8px 24px;
   overflow-y: auto; overscroll-behavior: contain;
@@ -149,15 +170,15 @@ a:hover { text-decoration-color: currentColor; }
   min-height: calc(100svh - var(--head));
 }
 
-/* Lo sfondo animato comincia dietro all'header */
+/* Lo sfondo animato sta dietro a tutti i testi e comincia dietro all'header */
 .contours {
-  position: absolute; inset: calc(-1 * var(--head)) 0 auto;
+  position: absolute; z-index: -1; inset: calc(-1 * var(--head)) 0 auto;
   width: 100%; height: calc(100% + var(--head));
   pointer-events: none;
 }
 .home > .contours {
-  -webkit-mask-image: linear-gradient(#000 78%, transparent);
-  mask-image: linear-gradient(#000 78%, transparent);
+  -webkit-mask-image: linear-gradient(var(--fall));
+  mask-image: linear-gradient(var(--fall));
 }
 
 .intro {
@@ -219,7 +240,7 @@ a:hover { text-decoration-color: currentColor; }
 .home + .part { margin-top: 0; }
 
 .masthead {
-  position: relative; isolation: isolate;
+  position: relative;
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
   gap: 12px 32px;
   padding: clamp(40px, 7vw, 112px) var(--gutter) 0;
@@ -232,13 +253,14 @@ a:hover { text-decoration-color: currentColor; }
 }
 .masthead p { color: var(--mute); }
 
-/* Lo stesso sfondo della home, più tenue: sta dietro al titolo e svanisce sopra e sotto */
+/* Lo stesso sfondo della home, più tenue: nasce in fondo alla sezione di prima, sta dietro al titolo
+   e si spegne piano dove comincia il testo */
 .masthead .contours {
-  z-index: -1;
-  height: calc(100% + var(--head) + var(--lead));
+  top: calc(-1 * var(--blend));
+  height: calc(100% + var(--blend) * 1.6 + var(--lead));
   opacity: 0.7;
-  -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 50%, transparent);
-  mask-image: linear-gradient(transparent, #000 35%, #000 50%, transparent);
+  -webkit-mask-image: linear-gradient(var(--rise), var(--settle));
+  mask-image: linear-gradient(var(--rise), var(--settle));
 }
 
 .block {
