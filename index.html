@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <!--
+  Il sito è tutto in questa pagina: ogni sezione ha un id, usato dal menu e dal footer.
   TESTI
   - L'italiano si modifica qui, direttamente nell'HTML.
   - L'inglese si modifica in js/en.js, alla stessa chiave (data-t="chiave").
-  - Header e footer sono uguali in tutte le pagine: se cambi un link, cambialo in ognuna.
 -->
-<html lang="it" data-page="index">
+<html lang="it">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mattia Siena | Sviluppo software e reti</title>
   <meta name="description" content="Mattia Siena studia informatica a Bari e cerca un primo ruolo nello sviluppo software o nella gestione di reti. Progetti, studi e contatti.">
   <meta name="theme-color" content="#23172a">
+  <link rel="canonical" href="https://mattts.it/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&display=swap">
+  <link rel="preload" href="fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -24,26 +22,32 @@
 <a class="skip" href="#contenuto" data-t="skip">Vai al contenuto</a>
 
 <header class="top">
-  <a class="name" href="index.html" aria-current="page">Home</a>
-  <nav aria-label="Pagine" data-t-label="navLabel">
-    <a href="profilo.html" data-t="navProfile">Profilo</a>
-    <a href="progetti.html" data-t="navWork">Progetti</a>
-    <a href="studi.html" data-t="navStudy">Studi</a>
-    <a href="contatti.html" data-t="navContact">Contatti</a>
-  </nav>
+  <a class="name" href="#home">Home</a>
+  <div class="menu" id="menu">
+    <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu-list"><span>Menu</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>
+    <nav class="menu-list" id="menu-list" aria-label="Sezioni" data-t-label="menuLabel">
+      <ul>
+        <li><a href="#profilo" data-t="navProfile">Profilo</a></li>
+        <li><a href="#progetti" data-t="navWork">Progetti</a></li>
+        <li><a href="#studi" data-t="navStudy">Studi</a></li>
+        <li><a href="#contatti" data-t="navContact">Contatti</a></li>
+      </ul>
+    </nav>
+  </div>
   <div class="lang" role="group" aria-label="Lingua del sito" data-t-label="langLabel">
     <button type="button" lang="it" data-lang="it" aria-pressed="true"><abbr title="Italiano">IT</abbr><span>Italiano</span></button>
     <button type="button" lang="en" data-lang="en" aria-pressed="false"><abbr title="English">EN</abbr><span>English</span></button>
   </div>
 </header>
 
-<main id="contenuto" class="home">
-  <canvas class="contours" id="contours" aria-hidden="true"></canvas>
+<main id="contenuto">
+<section class="home" id="home" aria-label="Home">
+  <canvas class="contours" aria-hidden="true"></canvas>
   <div class="intro">
     <p class="intro-name">Mattia Siena</p>
     <h1 data-t="say3">Cerco il mio primo ruolo nello sviluppo software o nella gestione di reti.</h1>
     <p class="intro-links">
-      <a href="profilo.html" data-t="homeProfile">Leggi il profilo</a>
+      <a href="#profilo" data-t="homeProfile">Leggi il profilo</a>
       <a href="https://www.linkedin.com/in/mattia-siena-354b94441" rel="me" data-t="homeLinkedin">Scrivimi su LinkedIn</a>
     </p>
   </div>
@@ -55,6 +59,157 @@
       <p class="hint" id="hint" aria-hidden="true" data-t="hint">Trascina per girarlo</p>
     </div>
   </div>
+</section>
+
+<section class="part" id="profilo" aria-labelledby="t-profilo">
+  <div class="masthead">
+    <canvas class="contours" aria-hidden="true"></canvas>
+    <h2 class="title" id="t-profilo" data-t="navProfile">Profilo</h2>
+    <p data-t="role">Sviluppo software e reti</p>
+  </div>
+
+  <section class="block first" aria-label="Presentazione" data-t-label="introLabel">
+    <div class="entries">
+      <div class="entry">
+        <p class="say" data-t="say1">Studio informatica all’Università di Bari e scrivo codice in Java, Python e JavaScript.</p>
+        <p class="note" data-t="note1">Laurea triennale in Informatica e Tecnologie per la Produzione del Software, prevista per settembre 2027.</p>
+      </div>
+      <div class="entry">
+        <p class="say" data-t="say2">Ho studiato anche le reti, con i tre corsi Cisco CCNA.</p>
+        <p class="note" data-t="note2">Fondamenti di rete, switching, routing, wireless, sicurezza e automazione. Certificati ottenuti nel 2023 e nel 2024.</p>
+      </div>
+      <div class="entry" id="disponibilita">
+        <p class="say" data-t="note3">Disponibilità immediata per part-time, stage o lavoro stagionale. A tempo pieno dopo la laurea.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="competenze" aria-labelledby="h-competenze">
+    <h3 id="h-competenze" data-t="skillsTitle">Competenze</h3>
+    <div class="entries">
+      <div class="entry">
+        <p class="say skills" data-t="skills">Java, JavaScript, Python, SQL, HTML, CSS, React&nbsp;Native, C&nbsp;e&nbsp;C++.</p>
+        <p class="note" data-t="tongues">Italiano madrelingua, inglese di base</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="lavoro" aria-labelledby="h-lavoro">
+    <h3 id="h-lavoro" data-t="jobTitle">Lavoro</h3>
+    <div class="entries">
+      <div class="entry">
+        <div>
+          <h4 data-t="jobName">Servizio ai tavoli, Chalet Dei Gourmet</h4>
+          <p data-t="jobWhat">Due stagioni estive in un ristorante dai ritmi veloci, tra servizio in sala, ordini e assistenza ai clienti. Ho imparato a lavorare in squadra, a comunicare e a reggere la pressione.</p>
+        </div>
+        <p class="note" data-t="jobWhen">Agosto e settembre, nel 2024 e nel 2025</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<section class="part" id="progetti" aria-labelledby="t-progetti">
+  <div class="masthead">
+    <canvas class="contours" aria-hidden="true"></canvas>
+    <h2 class="title" id="t-progetti" data-t="navWork">Progetti</h2>
+  </div>
+
+  <!-- Un progetto = un <article>: titolo a sinistra, descrizione e nota a destra.
+       Per aggiungerne uno copia il primo, lascia solo class="block" e usa chiavi nuove
+       (p3What, p3Note…), da scrivere anche in js/en.js.
+       Se vuoi un'immagine, sotto class="entry":
+       <img class="shot" src="img/nome.jpg" alt="descrizione" width="1280" height="800"> -->
+  <article class="block first" id="calendario">
+    <h3><a href="https://github.com/mattiasiena/P1_calender" lang="it">Calendario</a></h3>
+    <div class="entries">
+      <div class="entry">
+        <p class="say" data-t="p1What">App per Windows e Linux che raccoglie impegni, scadenze e promemoria in un solo calendario. Gli avvisi arrivano anche a finestra chiusa e i dati restano sul computer.</p>
+        <p class="note">
+          <span data-t="p1Note">2026. TypeScript, Electron, React e SQLite.</span>
+          <a href="https://github.com/mattiasiena/P1_calender/releases/latest" data-t="p1Windows">Scarica per Windows</a>
+          <a href="https://github.com/mattiasiena/P1_Calender_Linux/releases/latest" data-t="p1Linux">Scarica per Linux</a>
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <article class="block" id="puniscici">
+    <h3><a href="https://puniscici.mattts.it" lang="it">Puniscici</a></h3>
+    <div class="entries">
+      <div class="entry">
+        <p class="say" data-t="p2What">Gioco di carte per serate tra adulti, da 2 a 25 giocatori con un solo telefono. A ogni turno si pesca una sfida e chi non la supera riceve una penitenza. Si apre dal browser e si può installare come app.</p>
+        <p class="note">
+          <span data-t="p2Note">2026. HTML, CSS e JavaScript, senza librerie. Funziona anche offline.</span>
+          <a href="https://github.com/mattiasiena/Puniscici" data-t="p2Code">Codice su GitHub</a>
+        </p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="part" id="studi" aria-labelledby="t-studi">
+  <div class="masthead">
+    <canvas class="contours" aria-hidden="true"></canvas>
+    <h2 class="title" id="t-studi" data-t="navStudy">Studi</h2>
+  </div>
+
+  <section class="block first" id="formazione" aria-labelledby="h-formazione">
+    <h3 id="h-formazione" data-t="footDegree">Laurea e diploma</h3>
+    <div class="entries">
+      <div class="entry">
+        <div>
+          <h4 data-t="degreeName">Informatica e Tecnologie per la Produzione del Software</h4>
+          <p data-t="degreeWhere">Laurea triennale, Università degli Studi di Bari Aldo Moro</p>
+        </div>
+        <p class="note" data-t="degreeWhen">In corso, laurea prevista a settembre 2027</p>
+      </div>
+      <div class="entry">
+        <div>
+          <h4 data-t="diplomaName">Diploma tecnico</h4>
+          <p>I.T.I.S. Luigi Di Maggio</p>
+        </div>
+        <p class="note" data-t="diplomaWhen">Luglio 2024, voto 84/100</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="certificazioni" aria-labelledby="h-cisco">
+    <h3 id="h-cisco" data-t="ciscoTitle">Certificati Cisco</h3>
+    <ul class="entries ledger" lang="en">
+      <li class="entry"><span>CCNA: Enterprise Networking, Security, and Automation</span><span class="note">2024</span></li>
+      <li class="entry"><span>CCNA: Switching, Routing, and Wireless Essentials</span><span class="note">2023</span></li>
+      <li class="entry"><span>CCNA: Introduction to Networks</span><span class="note">2023</span></li>
+      <li class="entry"><span>Introduction to Cybersecurity</span><span class="note">2022</span></li>
+      <li class="entry"><span>Get Connected</span><span class="note">2020</span></li>
+    </ul>
+  </section>
+</section>
+
+<section class="part" id="contatti" aria-labelledby="t-contatti">
+  <div class="masthead">
+    <canvas class="contours" aria-hidden="true"></canvas>
+    <h2 class="title" id="t-contatti" data-t="navContact">Contatti</h2>
+  </div>
+
+  <div class="block first">
+    <div class="entries">
+      <div class="entry">
+        <div>
+          <p class="say" data-t="contactSay">Per un colloquio, uno stage o una domanda, scrivimi su LinkedIn.</p>
+          <p class="reach"><a href="https://www.linkedin.com/in/mattia-siena-354b94441" rel="me" data-t="linkedin">Apri il mio profilo LinkedIn</a></p>
+        </div>
+        <p class="note" data-t="note3">Disponibilità immediata per part-time, stage o lavoro stagionale. A tempo pieno dopo la laurea.</p>
+      </div>
+      <div class="entry">
+        <div>
+          <p class="say" data-t="githubSay">Il codice dei miei progetti è su GitHub.</p>
+          <p class="reach"><a href="https://github.com/mattiasiena" rel="me" data-t="github">Apri il mio profilo GitHub</a></p>
+        </div>
+        <p class="note" data-t="githubNote">Un’app desktop, un gioco per il browser e il codice di questo sito.</p>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="foot">
@@ -63,40 +218,34 @@
     <p data-t="role">Sviluppo software e reti</p>
   </div>
   <nav aria-label="Altri collegamenti" data-t-label="footLabel">
-    <div>
-      <p class="foot-title" data-t="navProfile">Profilo</p>
-      <ul>
-        <li><a href="profilo.html#disponibilita" data-t="footAvail">Disponibilità</a></li>
-        <li><a href="profilo.html#competenze" data-t="skillsTitle">Competenze</a></li>
-        <li><a href="profilo.html#lavoro" data-t="jobTitle">Lavoro</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="foot-title" data-t="navWork">Progetti</p>
-      <ul>
-        <li><a href="progetti.html#calendario" lang="it">Calendario</a></li>
-        <li><a href="progetti.html#puniscici" lang="it">Puniscici</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="foot-title" data-t="navStudy">Studi</p>
-      <ul>
-        <li><a href="studi.html#formazione" data-t="footDegree">Laurea e diploma</a></li>
-        <li><a href="studi.html#certificazioni" data-t="ciscoTitle">Certificati Cisco</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="foot-title" data-t="footOut">Altri siti</p>
-      <ul>
-        <li><a href="https://www.linkedin.com/in/mattia-siena-354b94441" rel="me">LinkedIn</a></li>
-        <li><a href="https://github.com/mattiasiena" rel="me">GitHub</a></li>
-      </ul>
-    </div>
+    <a href="#profilo" data-t="navProfile">Profilo</a>
+    <a href="#progetti" data-t="navWork">Progetti</a>
+    <a href="#studi" data-t="navStudy">Studi</a>
+    <a href="#contatti" data-t="footOut">Altri siti</a>
   </nav>
+  <a class="up" href="#home"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.5v-9M2 5.5l4-4 4 4"/></svg><span data-t="backTop">Torna su</span></a>
+  <div class="legal">
+    <div>
+      <h2 class="foot-title" data-t="rightsTitle">Diritti</h2>
+      <p>© 2026 Mattia Siena. <span data-t="rights">Tutti i diritti riservati su testi, grafica e codice di questo sito.</span></p>
+    </div>
+    <div class="legal-two">
+      <div>
+        <h2 class="foot-title" lang="en">Privacy</h2>
+        <p data-t="privacy">Non raccolgo dati: qui non ci sono moduli, statistiche o pubblicità. GitHub, che ospita le pagine, registra però l’indirizzo IP di chi le visita, per motivi di sicurezza.</p>
+        <p class="legal-links"><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" data-t="privacyGithub">Privacy di GitHub</a></p>
+      </div>
+      <div>
+        <h2 class="foot-title" data-t="cookieTitle">Cookie</h2>
+        <p data-t="cookie">Questo sito non usa cookie. Nel tuo browser salva solo la lingua che scegli e lo stato delle animazioni: servono a farlo funzionare e non vengono inviati a nessuno.</p>
+      </div>
+    </div>
+  </div>
 </footer>
 
 <script src="js/en.js"></script>
 <script src="js/main.js"></script>
+<script src="js/menu.js"></script>
 <script src="js/contours.js"></script>
 <script src="js/cube.js"></script>
 </body>

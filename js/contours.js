@@ -1,12 +1,7 @@
 /* Sfondo animato: curve di livello, come su una carta topografica.
    Un rilievo morbido cambia forma lentamente; le linee uniscono i punti alla stessa altezza.
-   Nella home occupa tutta la zona del cubo, nelle altre pagine sta solo dietro al titolo. */
+   Nella home occupa tutta la prima schermata, nelle altre sezioni sta solo dietro al titolo. */
 (() => {
-  const canvas = document.getElementById("contours");
-  const words = document.querySelector(".intro, .masthead");
-  const title = words.querySelector("h1");
-  const start = words.querySelector(".intro-name") || title;   // la prima riga di testo
-  const ctx = canvas.getContext("2d");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
   const CELL = 10;        // passo della griglia, in pixel: più piccolo, linee più morbide
@@ -53,75 +48,118 @@
     [BOTTOM, LEFT], [TOP, BOTTOM], [TOP, RIGHT, BOTTOM, LEFT], [RIGHT, BOTTOM], [RIGHT, LEFT], [TOP, RIGHT], [LEFT, TOP], []
   ];
 
-  let width = 0, tall = 0, columns = 0, rows = 0;
-  let field = new Float32Array(0);
-  let quiet = null;       // zone dei testi, dove lo sfondo si attenua
-  let origin = 0;         // distanza dello sfondo dall'inizio della pagina
-  let time = 0;
+  let time = 0;           // uguale per tutti gli sfondi: il rilievo è uno solo, lungo tutta la pagina
 
-  // Passando da una pagina all'altra il rilievo continua da dove era arrivato.
+  // Ricaricando la pagina il rilievo continua da dove era arrivato.
   try { time = Number(sessionStorage.getItem("contours")) || 0; } catch { /* memoria non disponibile */ }
   addEventListener("pagehide", () => {
     try { sessionStorage.setItem("contours", time.toFixed(2)); } catch { /* memoria non disponibile */ }
   });
 
-  function draw() {
-    const z = time * SPEED + 3.2;
-    for (let y = 0, i = 0; y < rows; y++) {
-      for (let x = 0; x < columns; x++, i++) {
-        const px = x * CELL, py = y * CELL + origin;
-        field[i] = height(px / 310 + 7.3, py / 310 + 3.6, z) * 0.86 + height(px / 170 + 40.2, py / 170 + 9.7, z * 1.2) * 0.14;
-      }
-    }
+  // Uno sfondo: il canvas, i testi che ha davanti e il suo pezzo di rilievo.
+  function sheet(canvas) {
+    const words = canvas.parentElement.querySelector(".intro") || canvas.parentElement;
+    const title = words.querySelector("h1, .title");
+    const start = words.querySelector(".intro-name") || title;   // la prima riga di testo
+    const ctx = canvas.getContext("2d");
 
-    ctx.clearRect(0, 0, width, tall);
-    ctx.lineCap = "round";
-    LEVELS.forEach((level, n) => {
-      const bold = n % 5 === 2;
-      ctx.beginPath();
-      for (let y = 0; y < rows - 1; y++) {
-        for (let x = 0; x < columns - 1; x++) {
-          const i = y * columns + x;
-          const a = field[i], b = field[i + 1], c = field[i + columns + 1], d = field[i + columns];
-          const cuts = CUTS[(a > level) | (b > level) << 1 | (c > level) << 2 | (d > level) << 3];
-          for (let k = 0; k < cuts.length; k++) {
-            const side = cuts[k];
-            const across = side === TOP ? (level - a) / (b - a) : side === BOTTOM ? (level - d) / (c - d) : side === RIGHT ? 1 : 0;
-            const down = side === LEFT ? (level - a) / (d - a) : side === RIGHT ? (level - b) / (c - b) : side === BOTTOM ? 1 : 0;
-            ctx[k % 2 ? "lineTo" : "moveTo"]((x + across) * CELL, (y + down) * CELL);
-          }
+    let width = 0, tall = 0, columns = 0, rows = 0;
+    let field = new Float32Array(0);
+    let quiet = null;       // zone dei testi, dove lo sfondo si attenua
+    let origin = 0;         // distanza dello sfondo dall'inizio della pagina
+
+    function draw() {
+      const z = time * SPEED + 3.2;
+      for (let y = 0, i = 0; y < rows; y++) {
+        for (let x = 0; x < columns; x++, i++) {
+          const px = x * CELL, py = y * CELL + origin;
+          field[i] = height(px / 310 + 7.3, py / 310 + 3.6, z) * 0.86 + height(px / 170 + 40.2, py / 170 + 9.7, z * 1.2) * 0.14;
         }
       }
-      ctx.lineWidth = bold ? 1.3 : 1;
-      ctx.strokeStyle = bold ? BOLD : THIN;
-      ctx.stroke();
-    });
-    hush();
+
+      ctx.clearRect(0, 0, width, tall);
+      ctx.lineCap = "round";
+      LEVELS.forEach((level, n) => {
+        const bold = n % 5 === 2;
+        ctx.beginPath();
+        for (let y = 0; y < rows - 1; y++) {
+          for (let x = 0; x < columns - 1; x++) {
+            const i = y * columns + x;
+            const a = field[i], b = field[i + 1], c = field[i + columns + 1], d = field[i + columns];
+            const cuts = CUTS[(a > level) | (b > level) << 1 | (c > level) << 2 | (d > level) << 3];
+            for (let k = 0; k < cuts.length; k++) {
+              const side = cuts[k];
+              const across = side === TOP ? (level - a) / (b - a) : side === BOTTOM ? (level - d) / (c - d) : side === RIGHT ? 1 : 0;
+              const down = side === LEFT ? (level - a) / (d - a) : side === RIGHT ? (level - b) / (c - b) : side === BOTTOM ? 1 : 0;
+              ctx[k % 2 ? "lineTo" : "moveTo"]((x + across) * CELL, (y + down) * CELL);
+            }
+          }
+        }
+        ctx.lineWidth = bold ? 1.3 : 1;
+        ctx.strokeStyle = bold ? BOLD : THIN;
+        ctx.stroke();
+      });
+      hush();
+    }
+
+    // Attenua le linee dietro al menu, alla frase e ai link, così i testi si leggono bene.
+    function hush() {
+      const fade = (gradient, strength) => {
+        gradient.addColorStop(0, `rgb(0 0 0 / ${strength})`);
+        gradient.addColorStop(0.62, `rgb(0 0 0 / ${strength})`);
+        gradient.addColorStop(1, "rgb(0 0 0 / 0)");
+        return gradient;
+      };
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = fade(ctx.createLinearGradient(0, 0, 0, quiet.top), 0.75);
+      ctx.fillRect(0, 0, width, quiet.top);
+      ctx.translate(quiet.x, quiet.y);
+      ctx.scale(quiet.rx, quiet.ry);
+      ctx.fillStyle = fade(ctx.createRadialGradient(0, 0, 0, 0, 0, 1), 0.75);
+      ctx.fillRect(-1, -1, 2, 2);
+      ctx.restore();
+    }
+
+    function fit() {
+      const ratio = Math.min(2, devicePixelRatio || 1);
+      width = canvas.clientWidth;
+      tall = canvas.clientHeight;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(tall * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      columns = Math.ceil(width / CELL) + 1;
+      rows = Math.ceil(tall / CELL) + 1;
+      field = new Float32Array(columns * rows);
+
+      const page = canvas.getBoundingClientRect(), text = title.getBoundingClientRect(), all = words.getBoundingClientRect();
+      const top = start.getBoundingClientRect().top;
+      origin = page.top + scrollY;
+      const under = -canvas.offsetTop;   // quanto lo sfondo sale dietro all'header
+      const wide = Math.min(text.width, width * 0.4 + 60);
+      const high = all.bottom - top;
+      quiet = {
+        top: under * 1.5,
+        x: text.left - page.left + wide * 0.44, y: top - page.top + high / 2,
+        rx: wide * 0.86, ry: high * 0.86
+      };
+      draw();
+    }
+
+    const resized = new ResizeObserver(fit);
+    resized.observe(canvas);
+    resized.observe(words);   // i testi cambiano misura con la lingua e con i caratteri
+    fit();
+    return { canvas, draw, visible: true };
   }
 
-  // Attenua le linee dietro al menu, alla frase e ai link, così i testi si leggono bene.
-  function hush() {
-    const fade = (gradient, strength) => {
-      gradient.addColorStop(0, `rgb(0 0 0 / ${strength})`);
-      gradient.addColorStop(0.62, `rgb(0 0 0 / ${strength})`);
-      gradient.addColorStop(1, "rgb(0 0 0 / 0)");
-      return gradient;
-    };
-    ctx.save();
-    ctx.globalCompositeOperation = "destination-out";
-    ctx.fillStyle = fade(ctx.createLinearGradient(0, 0, 0, quiet.top), 0.75);
-    ctx.fillRect(0, 0, width, quiet.top);
-    ctx.translate(quiet.x, quiet.y);
-    ctx.scale(quiet.rx, quiet.ry);
-    ctx.fillStyle = fade(ctx.createRadialGradient(0, 0, 0, 0, 0, 1), 0.75);
-    ctx.fillRect(-1, -1, 2, 2);
-    ctx.restore();
-  }
+  const sheets = [...document.querySelectorAll(".contours")].map(sheet);
 
   /* ---------- Animazione ---------- */
 
   let frame = 0, last = 0, due = 0;
-  let paused = false, visible = true;
+  let paused = false;
+  const shown = () => sheets.filter((one) => one.visible);
 
   function step(now) {
     const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
@@ -130,14 +168,14 @@
     if (due >= FRAME * 0.9) {
       time += due;
       due = 0;
-      draw();
+      shown().forEach((one) => one.draw());
     }
     frame = requestAnimationFrame(step);
   }
 
   function play() {
     cancelAnimationFrame(frame);
-    if (calm.matches || paused || !visible) return;
+    if (calm.matches || paused || !shown().length) return;
     last = performance.now();
     frame = requestAnimationFrame(step);
   }
@@ -151,37 +189,13 @@
 
   /* ---------- Avvio ---------- */
 
-  function fit() {
-    const ratio = Math.min(2, devicePixelRatio || 1);
-    width = canvas.clientWidth;
-    tall = canvas.clientHeight;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(tall * ratio);
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    columns = Math.ceil(width / CELL) + 1;
-    rows = Math.ceil(tall / CELL) + 1;
-    field = new Float32Array(columns * rows);
-
-    const page = canvas.getBoundingClientRect(), text = title.getBoundingClientRect(), all = words.getBoundingClientRect();
-    const top = start.getBoundingClientRect().top;
-    origin = page.top + scrollY;
-    const under = -canvas.offsetTop;   // quanto lo sfondo sale dietro all'header
-    const wide = Math.min(text.width, width * 0.4 + 60);
-    const high = all.bottom - top;
-    quiet = {
-      top: under * 1.5,
-      x: text.left - page.left + wide * 0.44, y: top - page.top + high / 2,
-      rx: wide * 0.86, ry: high * 0.86
-    };
-    draw();
-  }
-
-  const resized = new ResizeObserver(fit);
-  resized.observe(canvas);
-  resized.observe(words);              // la frase cambia misura con la lingua e con i caratteri
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; play(); }).observe(canvas); // fuori vista non lavora
+  // Lavorano solo gli sfondi che si vedono
+  const seen = new IntersectionObserver((entries) => {
+    for (const entry of entries) sheets.find((one) => one.canvas === entry.target).visible = entry.isIntersecting;
+    play();
+  });
+  sheets.forEach((one) => seen.observe(one.canvas));
   calm.addEventListener("change", play);
   document.addEventListener("cubepause", (event) => { paused = event.detail; play(); }); // spazio, da js/cube.js
-  fit();
   play();
 })();

@@ -1,4 +1,4 @@
-/* Cambio lingua, comune a tutte le pagine.
+/* Cambio lingua.
    L'italiano viene letto dall'HTML, l'inglese da js/en.js. */
 (() => {
   const root = document.documentElement;
@@ -15,7 +15,7 @@
   labels.forEach((el) => { IT[el.dataset.tLabel] = el.getAttribute("aria-label").replace(/\s+/g, " "); });
 
   const words = { it: IT, en: EN };
-  const head = { it: [document.title, description.content], en: EN.pages?.[root.dataset.page] };
+  const head = { it: [document.title, description.content], en: EN.page };
 
   const missing = Object.keys(IT).filter((key) => !(key in EN));
   if (missing.length) console.warn("Traduzioni mancanti in js/en.js:", missing.join(", "));
@@ -53,7 +53,7 @@
     const known = (value) => (value === "it" || value === "en" ? value : null);
     const shared = known(new URLSearchParams(location.search).get("lang"));
     if (shared) {
-      remember(shared); // così la lingua resta la stessa passando alle altre pagine
+      remember(shared);
       return shared;
     }
     let saved = null;

@@ -140,6 +140,7 @@
 
   let frame = 0;
   let last = 0;
+  let visible = true;   // fuori vista non lavora
 
   function step(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0);
@@ -169,11 +170,11 @@
 
     draw();
     const alive = age < 4 || speed > 0.002 || homing || !free || (!calm.matches && !paused) || drift > 0.002;
-    frame = alive ? requestAnimationFrame(step) : 0;
+    frame = alive && visible ? requestAnimationFrame(step) : 0;
   }
 
   function wake() {
-    if (frame) return;
+    if (frame || !visible) return;
     last = performance.now();
     frame = requestAnimationFrame(step);
   }
@@ -264,16 +265,6 @@
   stage.addEventListener("contextmenu", (event) => event.preventDefault());
   stage.addEventListener("dblclick", () => { touched(); homing = true; });
 
-  stage.addEventListener("wheel", (event) => {
-    // Se la pagina è più alta della finestra la rotella serve a scorrere.
-    if (event.ctrlKey || document.documentElement.scrollHeight > innerHeight + 1) return;
-    event.preventDefault();
-    const pixels = event.deltaMode === 1 ? 32 : 1;
-    touched();
-    spin.zw = Math.min(5, Math.max(-5, spin.zw - event.deltaY * pixels * 0.006));
-    spin.xw = Math.min(5, Math.max(-5, spin.xw + event.deltaX * pixels * 0.006));
-  }, { passive: false });
-
   stage.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.altKey || event.metaKey) return;
     const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
@@ -335,6 +326,7 @@
 
   try { if (sessionStorage.getItem("cube")) hint.classList.add("gone"); } catch { /* memoria non disponibile */ }
   new ResizeObserver(fit).observe(stage);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; wake(); }).observe(stage);
   calm.addEventListener("change", wake);
   phone.addEventListener("change", setMode);
   fit();

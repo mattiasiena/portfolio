@@ -1,122 +1,15 @@
 <!DOCTYPE html>
-<!--
-  TESTI
-  - L'italiano si modifica qui, direttamente nell'HTML.
-  - L'inglese si modifica in js/en.js, alla stessa chiave (data-t="chiave").
-  - Header e footer sono uguali in tutte le pagine: se cambi un link, cambialo in ognuna.
--->
-<html lang="it" data-page="progetti">
+<!-- Il sito ora è in una pagina sola: questo indirizzo porta alla sezione Progetti, così i vecchi link funzionano ancora. -->
+<html lang="it">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Progetti | Mattia Siena</title>
-  <meta name="description" content="I progetti di Mattia Siena: Calendario, app per Windows e Linux, e Puniscici, gioco di carte per il browser. Con i link per provarli e il codice su GitHub.">
-  <meta name="theme-color" content="#23172a">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&display=swap">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="canonical" href="https://mattts.it/">
+  <script>location.replace("./" + location.search + (location.hash || "#progetti"));</script>
+  <meta http-equiv="refresh" content="0; url=./#progetti">
 </head>
 <body>
-
-<a class="skip" href="#contenuto" data-t="skip">Vai al contenuto</a>
-
-<header class="top">
-  <a class="name" href="index.html">Home</a>
-  <nav aria-label="Pagine" data-t-label="navLabel">
-    <a href="profilo.html" data-t="navProfile">Profilo</a>
-    <a href="progetti.html" aria-current="page" data-t="navWork">Progetti</a>
-    <a href="studi.html" data-t="navStudy">Studi</a>
-    <a href="contatti.html" data-t="navContact">Contatti</a>
-  </nav>
-  <div class="lang" role="group" aria-label="Lingua del sito" data-t-label="langLabel">
-    <button type="button" lang="it" data-lang="it" aria-pressed="true"><abbr title="Italiano">IT</abbr><span>Italiano</span></button>
-    <button type="button" lang="en" data-lang="en" aria-pressed="false"><abbr title="English">EN</abbr><span>English</span></button>
-  </div>
-</header>
-
-<main id="contenuto">
-  <div class="masthead">
-    <canvas class="contours" id="contours" aria-hidden="true"></canvas>
-    <h1 data-t="navWork">Progetti</h1>
-  </div>
-
-  <!-- Un progetto = un <article>: titolo a sinistra, descrizione e nota a destra.
-       Per aggiungerne uno copia il primo, lascia solo class="block" e usa chiavi nuove
-       (p3What, p3Note…), da scrivere anche in js/en.js. L'id serve al link nel footer.
-       Aggiorna anche la description in alto (e in js/en.js), che nomina i progetti.
-       Se vuoi un'immagine, sotto class="entry":
-       <img class="shot" src="img/nome.jpg" alt="descrizione" width="1280" height="800"> -->
-  <article class="block first" id="calendario">
-    <h2><a href="https://github.com/mattiasiena/P1_calender" lang="it">Calendario</a></h2>
-    <div class="entries">
-      <div class="entry">
-        <p class="say" data-t="p1What">App per Windows e Linux che raccoglie impegni, scadenze e promemoria in un solo calendario. Gli avvisi arrivano anche a finestra chiusa e i dati restano sul computer.</p>
-        <p class="note">
-          <span data-t="p1Note">2026. TypeScript, Electron, React e SQLite.</span>
-          <a href="https://github.com/mattiasiena/P1_calender/releases/latest" data-t="p1Windows">Scarica per Windows</a>
-          <a href="https://github.com/mattiasiena/P1_Calender_Linux/releases/latest" data-t="p1Linux">Scarica per Linux</a>
-        </p>
-      </div>
-    </div>
-  </article>
-
-  <article class="block" id="puniscici">
-    <h2><a href="https://puniscici.mattts.it" lang="it">Puniscici</a></h2>
-    <div class="entries">
-      <div class="entry">
-        <p class="say" data-t="p2What">Gioco di carte per serate tra adulti, da 2 a 25 giocatori con un solo telefono. A ogni turno si pesca una sfida e chi non la supera riceve una penitenza. Si apre dal browser e si può installare come app.</p>
-        <p class="note">
-          <span data-t="p2Note">2026. HTML, CSS e JavaScript, senza librerie. Funziona anche offline.</span>
-          <a href="https://github.com/mattiasiena/Puniscici" data-t="p2Code">Codice su GitHub</a>
-        </p>
-      </div>
-    </div>
-  </article>
-</main>
-
-<footer class="foot">
-  <div>
-    <p class="foot-name">Mattia Siena</p>
-    <p data-t="role">Sviluppo software e reti</p>
-  </div>
-  <nav aria-label="Altri collegamenti" data-t-label="footLabel">
-    <div>
-      <p class="foot-title" data-t="navProfile">Profilo</p>
-      <ul>
-        <li><a href="profilo.html#disponibilita" data-t="footAvail">Disponibilità</a></li>
-        <li><a href="profilo.html#competenze" data-t="skillsTitle">Competenze</a></li>
-        <li><a href="profilo.html#lavoro" data-t="jobTitle">Lavoro</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="foot-title" data-t="navWork">Progetti</p>
-      <ul>
-        <li><a href="progetti.html#calendario" lang="it">Calendario</a></li>
-        <li><a href="progetti.html#puniscici" lang="it">Puniscici</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="foot-title" data-t="navStudy">Studi</p>
-      <ul>
-        <li><a href="studi.html#formazione" data-t="footDegree">Laurea e diploma</a></li>
-        <li><a href="studi.html#certificazioni" data-t="ciscoTitle">Certificati Cisco</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="foot-title" data-t="footOut">Altri siti</p>
-      <ul>
-        <li><a href="https://www.linkedin.com/in/mattia-siena-354b94441" rel="me">LinkedIn</a></li>
-        <li><a href="https://github.com/mattiasiena" rel="me">GitHub</a></li>
-      </ul>
-    </div>
-  </nav>
-</footer>
-
-<script src="js/en.js"></script>
-<script src="js/main.js"></script>
-<script src="js/contours.js"></script>
+  <p><a href="./#progetti">Vai alla sezione Progetti</a></p>
 </body>
 </html>
