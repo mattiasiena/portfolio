@@ -148,6 +148,7 @@ GitHub Pages publishes the `main` branch at [mattts.it](https://mattts.it): ever
 ## Editing
 
 - **Text:** change the Italian in `index.html` and the English in `js/en.js`, under the same key.
+- **Styles and scripts:** after changing a file in `css/` or `js/`, raise the number after `?v=` in every link in `index.html`. Browsers keep these files for ten minutes, and the new number makes them fetch the new ones at once. This includes `js/en.js`.
 - **Projects:** each one is an `<article>` in the Projects section. To add another, copy the first and give its texts new keys, in `js/en.js` too.
 - **Sections:** each one is a `<section class="part">` with an `id`. A new one also needs a link in the menu and in the footer.
 - **Text size:** all the text has the same size, the `--text` variable at the top of `css/style.css`. Only the main titles are larger and the notes (`class="note"`) smaller. Headings in the left column (`h3`) stand out by weight: they are bold, like the section titles.

@@ -4,6 +4,9 @@
   TESTI
   - L'italiano si modifica qui, direttamente nell'HTML.
   - L'inglese si modifica in js/en.js, alla stessa chiave (data-t="chiave").
+  VERSIONE
+  - Se cambi un file in css/ o js/, aumenta il numero dopo ?v= in tutti i link qui sotto:
+    così chi ha già visitato il sito riceve subito i file nuovi, senza svuotare la cache.
 -->
 <html lang="it">
 <head>
@@ -15,7 +18,7 @@
   <link rel="canonical" href="https://mattts.it/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 
@@ -243,10 +246,10 @@
   </div>
 </footer>
 
-<script src="js/en.js"></script>
-<script src="js/main.js"></script>
-<script src="js/menu.js"></script>
-<script src="js/contours.js"></script>
-<script src="js/cube.js"></script>
+<script src="js/en.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
+<script src="js/menu.js?v=2"></script>
+<script src="js/contours.js?v=2"></script>
+<script src="js/cube.js?v=2"></script>
 </body>
 </html>
