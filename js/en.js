@@ -15,7 +15,6 @@ window.EN = {
   role: "Software development and networks",
   footLabel: "More links",
   footDegree: "Degree and diploma",
-  footOut: "Other sites",
   backTop: "Back to top",
 
   /* Diritti, privacy e cookie */
