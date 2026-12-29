@@ -41,9 +41,9 @@ Degree, diploma and Cisco certificates.
 
 ### Contact and footer
 
-LinkedIn and GitHub profiles, and availability. The footer repeats the links to the sections, has a button to go back to the top, and explains copyright, privacy and cookies.
+LinkedIn and GitHub profiles, and availability. The footer has the email address, repeats the links to the sections, has a button to go back to the top, and explains copyright, privacy and cookies.
 
-![Contact section with links to LinkedIn and GitHub, and the footer with section links, a Back to top button and notes on copyright, privacy and cookies](docs/contact.jpg)
+![Contact section with links to LinkedIn and GitHub, and the footer with the email address, section links, a Back to top button and notes on copyright, privacy and cookies](docs/contact.jpg)
 
 ## The four-dimensional cube
 

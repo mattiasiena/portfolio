@@ -310,7 +310,7 @@ h4 + p { margin-top: 10px; color: var(--mute); text-wrap: balance; }
 .foot-title { margin-bottom: 10px; color: var(--ink); }
 .foot nav, .up { grid-row: 1; grid-column: 2; }
 .foot nav { display: flex; flex-wrap: wrap; align-items: start; gap: 0 clamp(28px, 4vw, 64px); }
-.foot nav a, .up, .legal-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.foot nav a, .up, .foot-mail a, .legal-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .foot nav a, .up { margin-top: -9px; font-size: 1rem; }
 .foot nav a { font-weight: 700; }
 .up {
