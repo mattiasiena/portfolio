@@ -22,7 +22,7 @@ The first screen, shown above: name, the role Mattia is looking for, links to th
 
 Introduction, availability, skills and work experience.
 
-![Profile section: studies, networking courses and availability, then skills and work experience](docs/profile.jpg)
+![Profile section: a short introduction, studies, networking courses and availability, then skills and work experience](docs/profile.jpg)
 
 ### Projects
 

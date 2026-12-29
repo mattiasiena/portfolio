@@ -35,6 +35,7 @@ window.EN = {
 
   /* Profilo (note3 è anche nei Contatti) */
   introLabel: "Introduction",
+  say0: "Computer science is my passion. I learn quickly and start using what I’ve learned right away.",
   say1: "I study computer science at the University of Bari and put the skills I’ve gained into practice by developing websites.",
   note1: "BSc in Computer Science and Software Production Technologies, expected in September 2027.",
   say2: "I also know networking, thanks to the Cisco CCNA courses.",
