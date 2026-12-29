@@ -35,9 +35,9 @@ window.EN = {
 
   /* Profilo (note3 è anche nei Contatti) */
   introLabel: "Introduction",
-  say1: "I study computer science at the University of Bari and write code in Java, Python and JavaScript.",
+  say1: "I study computer science at the University of Bari and put the skills I’ve gained into practice by developing websites.",
   note1: "BSc in Computer Science and Software Production Technologies, expected in September 2027.",
-  say2: "I’ve also studied networking, with the three Cisco CCNA courses.",
+  say2: "I also know networking, thanks to the Cisco CCNA courses.",
   note2: "Networking fundamentals, switching, routing, wireless, security and automation. Certificates earned in 2023 and 2024.",
   note3: "Available now for part-time work, internships or seasonal work. Full-time after graduation.",
   skillsTitle: "Skills",
