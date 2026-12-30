@@ -58,7 +58,7 @@ main { flex: 1; isolation: isolate; font-size: var(--text); line-height: 1.5; le
 h1, h2, h3, h4, .say { text-wrap: balance; }
 /* I titoli risaltano per il peso, non per la grandezza: h3 sono quelli nella colonna a sinistra (h2 in calendario.html) */
 h1, h2, h3 { font-weight: 700; }
-h4, .sub { font-weight: 500; }
+h4 { font-weight: 500; }
 h2, h3, h4 { font-size: inherit; }
 p { text-wrap: pretty; }
 ul { padding: 0; list-style: none; }
@@ -289,8 +289,8 @@ a:hover { text-decoration-color: currentColor; }
   align-items: baseline;
 }
 
-h4 + p, .sub + p { margin-top: 10px; color: var(--mute); text-wrap: balance; }
-.say, h4 + p, .sub + p { max-width: 34em; }
+h4 + p { margin-top: 10px; color: var(--mute); text-wrap: balance; }
+.say, h4 + p { max-width: 34em; }
 .note { max-width: 24em; font-size: 0.875rem; line-height: 1.6; letter-spacing: 0; color: var(--mute); }
 .note a { display: block; width: fit-content; padding: 4px 0; }
 .reach { margin-top: 16px; font-weight: 500; }

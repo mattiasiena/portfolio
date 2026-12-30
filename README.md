@@ -33,9 +33,9 @@ Two projects so far:
 
 ![Projects section: Calendario and Puniscici, each with a description and the technologies used](docs/projects.jpg)
 
-The note next to Calendario links to its own page, [`calendario.html`](calendario.html), with a longer description, the links to the code and a link to write an email about it.
+The note next to Calendario links to its own page, [`calendario.html`](calendario.html), with a longer description and a link to write an email about it.
 
-![Calendario page: what the app does, the Windows and Linux versions, how it is built, the next step and an email link](docs/project-page.jpg)
+![Calendario page: what the app does, how it is built and an email link](docs/project-page.jpg)
 
 ### Education
 
