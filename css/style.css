@@ -301,6 +301,40 @@ h4 + p { margin-top: 10px; color: var(--mute); text-wrap: balance; }
 .ledger .entry:last-child { border-bottom: 1px solid var(--line); }
 .ledger .note { font-variant-numeric: tabular-nums; }
 
+/* ---------- Popup (js/popup.js) ---------- */
+
+/* Pulsante con l'aspetto di un link: apre il popup invece di portare a un'altra pagina */
+.link {
+  padding: 0;
+  border: 0; background: none;
+  font: inherit; letter-spacing: inherit; text-align: left;
+  color: var(--link);
+  text-decoration: underline 1px color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.24em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.link:hover { text-decoration-color: currentColor; }
+
+.popup {
+  width: min(100% - 2 * var(--gutter), 26rem);
+  margin: auto; padding: 0;
+  border: 1px solid var(--line);
+  background: var(--deep); color: var(--ink);
+  font-size: var(--text); line-height: 1.5; letter-spacing: -0.025em;
+}
+.popup::backdrop { background: rgb(21 13 26 / 0.72); }
+.popup > div { padding: 28px; }
+.popup p { margin-top: 10px; color: var(--mute); }
+.popup button {
+  min-height: 44px; margin-top: 24px; padding: 0 20px;
+  border: 1px solid var(--line); background: none;
+  font: 500 1rem/1 var(--mono); letter-spacing: inherit; color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.popup button:hover { background: var(--tint); border-color: var(--mute); }
+
 /* ---------- Footer: nome, voci e "Torna su"; sotto, diritti, privacy e cookie ---------- */
 
 .foot {

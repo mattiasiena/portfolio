@@ -20,7 +20,7 @@
   <link rel="canonical" href="https://mattts.it/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
 
@@ -123,12 +123,12 @@
   </div>
 
   <!-- Un progetto = un <article>: titolo a sinistra, descrizione e nota a destra.
-       Per aggiungerne uno copia il primo, lascia solo class="block" e usa chiavi nuove
+       Per aggiungerne uno copia quello di Puniscici e usa chiavi nuove
        (p3What, p3Note…), da scrivere anche in js/en.js.
        Se vuoi un'immagine, sotto class="entry":
        <img class="shot" src="img/nome.jpg" alt="descrizione" width="1280" height="800"> -->
   <article class="block first" id="calendario">
-    <h3><a href="https://github.com/mattiasiena/P1_calender" lang="it">Calendario</a></h3>
+    <h3><button type="button" class="link" lang="it" data-dialog="bloccata" aria-haspopup="dialog">Calendario</button></h3>
     <div class="entries">
       <div class="entry">
         <p class="say" data-t="p1What">App per Windows e Linux che raccoglie impegni, scadenze e promemoria in un solo calendario. Gli avvisi arrivano anche a finestra chiusa e i dati restano sul computer.</p>
@@ -219,6 +219,15 @@
 </section>
 </main>
 
+<!-- Popup del titolo Calendario: il suo codice su GitHub è privato (js/popup.js) -->
+<dialog class="popup" id="bloccata" aria-labelledby="t-bloccata">
+  <div>
+    <h2 id="t-bloccata" data-t="lockedTitle">Pagina bloccata</h2>
+    <p data-t="lockedText">Il codice di Calendario non è pubblico.</p>
+    <form method="dialog"><button data-t="close">Chiudi</button></form>
+  </div>
+</dialog>
+
 <footer class="foot">
   <div>
     <p class="foot-name">Mattia Siena</p>
@@ -251,10 +260,11 @@
   </div>
 </footer>
 
-<script src="js/en.js?v=12"></script>
-<script src="js/main.js?v=12"></script>
-<script src="js/menu.js?v=12"></script>
-<script src="js/contours.js?v=12"></script>
-<script src="js/cube.js?v=12"></script>
+<script src="js/en.js?v=13"></script>
+<script src="js/main.js?v=13"></script>
+<script src="js/menu.js?v=13"></script>
+<script src="js/popup.js?v=13"></script>
+<script src="js/contours.js?v=13"></script>
+<script src="js/cube.js?v=13"></script>
 </body>
 </html>

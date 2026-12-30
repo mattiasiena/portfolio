@@ -28,7 +28,7 @@ Introduction, availability, skills and work experience.
 
 Two projects so far:
 
-- **Calendario**, a desktop calendar for [Windows](https://github.com/mattiasiena/P1_calender) and [Linux](https://github.com/mattiasiena/P1_Calender_Linux), made with TypeScript, Electron, React and SQLite.
+- **Calendario**, a desktop calendar for Windows and Linux, made with TypeScript, Electron, React and SQLite. Its code is private, so its title opens a small “Page locked” window instead of a link.
 - **[Puniscici](https://puniscici.mattts.it)**, a party card game for adults that runs in the browser, made with HTML, CSS and JavaScript ([code](https://github.com/mattiasiena/Puniscici)).
 
 ![Projects section: Calendario and Puniscici, each with a description and the technologies used](docs/projects.jpg)
@@ -120,6 +120,7 @@ If any of this changes, for example by adding analytics, the notes in the footer
 ├── js/main.js        Language switch
 ├── js/en.js          English text
 ├── js/menu.js        Drop-down menu
+├── js/popup.js       “Page locked” window
 ├── js/contours.js    Animated background
 ├── js/cube.js        Four-dimensional cube
 ├── fonts/            JetBrains Mono and its licence
@@ -154,7 +155,7 @@ GitHub Pages publishes the `main` branch at [mattts.it](https://mattts.it): ever
 
 - **Text:** change the Italian in the HTML page and the English in `js/en.js`, under the same key.
 - **Styles and scripts:** after changing a file in `css/` or `js/`, raise the number after `?v=` in every link in `index.html` and in `calendario.html`. Browsers keep these files for ten minutes, and the new number makes them fetch the new ones at once. This includes `js/en.js`.
-- **Projects:** each one is an `<article>` in the Projects section. To add another, copy the first and give its texts new keys, in `js/en.js` too. To give it a page too, copy `calendario.html`, change the name in `data-page` and add its title and description to `pages` in `js/en.js`.
+- **Projects:** each one is an `<article>` in the Projects section. To add another, copy the Puniscici one and give its texts new keys, in `js/en.js` too. To give it a page too, copy `calendario.html`, change the name in `data-page` and add its title and description to `pages` in `js/en.js`.
 - **Header and footer:** they are repeated in `calendario.html`. Change them there too.
 - **Sections:** each one is a `<section class="part">` with an `id`. A new one also needs a link in the menu and in the footer.
 - **Text size:** all the text has the same size, the `--text` variable at the top of `css/style.css`. Only the main titles are larger and the notes (`class="note"`) smaller. Headings in the left column (`h3`) stand out by weight: they are bold, like the section titles.
