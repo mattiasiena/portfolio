@@ -56,7 +56,7 @@ body {
 main { flex: 1; isolation: isolate; font-size: var(--text); line-height: 1.5; letter-spacing: -0.025em; }
 
 h1, h2, h3, h4, .say { text-wrap: balance; }
-/* I titoli risaltano per il peso, non per la grandezza: h3 sono quelli nella colonna a sinistra (h2 in calendario.html) */
+/* I titoli risaltano per il peso, non per la grandezza: h3 sono quelli nella colonna a sinistra (h2 nelle pagine dei progetti) */
 h1, h2, h3 { font-weight: 700; }
 h4 { font-weight: 500; }
 h2, h3, h4 { font-size: inherit; }

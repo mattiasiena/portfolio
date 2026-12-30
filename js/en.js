@@ -1,10 +1,11 @@
 /* Testi inglesi del sito.
-   Ogni chiave corrisponde a un data-t (o data-t-label) in index.html o in calendario.html. */
+   Ogni chiave corrisponde a un data-t (o data-t-label) in index.html, calendario.html o puniscici.html. */
 window.EN = {
   /* Titolo della scheda e descrizione per i motori di ricerca, una riga per pagina */
   pages: {
     home: ["Mattia Siena | Software development and networks", "Mattia Siena studies computer science in Bari, Italy, and is looking for a first role in software development or network management. Projects, education and contact."],
-    calendario: ["Calendario | Mattia Siena", "Calendario, a Windows and Linux app by Mattia Siena: what it does, how it’s built and how it can be adapted."]
+    calendario: ["Calendario | Mattia Siena", "Calendario, a Windows and Linux app by Mattia Siena: what it does, how it’s built and how it can be adapted."],
+    puniscici: ["Puniscici | Mattia Siena", "Puniscici, a party card game for adults by Mattia Siena: how to play, with 2 to 25 people sharing one phone, and how it’s built."]
   },
 
   /* Header, menu e footer */
@@ -61,7 +62,7 @@ window.EN = {
   close: "Close",
   p2What: "A party card game for adults, for 2 to 25 players sharing one phone. Each turn you draw a dare, and whoever fails it gets a penalty. It opens in the browser and can be installed as an app.",
   p2Note: "2026. HTML, CSS and JavaScript, no libraries. Works offline too. Interface in Italian.",
-  p2Code: "Code on GitHub",
+  p2More: "More about Puniscici",
 
   /* Testi comuni alle pagine dei progetti */
   backWork: "Back to projects",
@@ -90,6 +91,26 @@ window.EN = {
   calCustom: "The app can be adapted to your needs: wording, colours, the details saved for each event, new screens and new features.",
   calCustomNote: "For example, for a business’s bookings, shifts or deadlines.",
   calWrite: "Tell me how you’d use it, on which computer, and what you’d like to change.",
+
+  /* Pagina di Puniscici (puniscici.html) */
+  punSay: "A party card game for adults, played on one phone passed around the group. It opens in the browser, with no account.",
+  punNote: "2026. HTML, CSS and JavaScript, no libraries. Interface in Italian.",
+  punPlayTitle: "How to play",
+  punPlay: "Each turn you draw a dare and a snag, a complication to deal with at the same time. If you manage it you get a point, if you don’t you get a penalty.",
+  punPlayNote: "The first to reach 5 points wins. The target can be changed, or removed altogether.",
+  punFree: "Nobody has to do anything: you can swap the cards, skip your turn or refuse the penalty.",
+  punFreeNote: "By default you can swap up to three cards per turn, and skipping or refusing costs a point. These rules can be changed too.",
+  punPeople: "It’s for 2 to 25 players, who can join or leave even after the game has started. You can give another player a penalty whenever you like, or save it for later.",
+  punPeopleNote: "There’s a 30-second timer for timed dares.",
+  punCards: "There are 265 cards, in four decks you can turn on and off. You can write new ones, and edit or exclude the ones that come with the game.",
+  punCardsNote: "Two modes, Classic and 18+, both for adults only.",
+  punBuilt: "The game is written without libraries. The rules, the card texts and the styling are in separate files, so a card can be changed without touching the rest.",
+  punBuiltNote: "Even the character, a dad with a slipper, is an SVG drawing made by the code.",
+  punOffline: "After you open it once it works without internet too, because a copy of the game stays on your device. When you’re online, it updates by itself.",
+  punOfflineNote: "On iPhone and Android it can be installed as an app, from the browser.",
+  punSave: "The game is saved after every move, so you can close it and pick up later.",
+  punSaveNote: "Names, points and added cards stay on your device and aren’t sent to anyone.",
+  punWrite: "Write to me if you have an idea for a card or a rule, or if you find a mistake.",
 
   /* Studi */
   degreeName: "Computer Science and Software Production Technologies",

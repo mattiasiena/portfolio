@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!--
+  Approfondimento su Puniscici, aperto dalle note della sezione Progetti in index.html.
+  L'italiano si modifica qui, l'inglese in js/en.js alla stessa chiave (data-t="chiave").
+  Header, footer e numero dopo ?v= sono gli stessi di index.html: se li cambi lì, cambiali anche qui.
+-->
+<html lang="it" data-page="puniscici">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puniscici | Mattia Siena</title>
+  <meta name="description" content="Puniscici, gioco di carte per adulti di Mattia Siena: come si gioca, da 2 a 25 persone con un solo telefono, e com’è fatto.">
+  <meta name="theme-color" content="#23172a">
+  <link rel="canonical" href="https://mattts.it/puniscici.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=14">
+</head>
+<body>
+
+<a class="skip" href="#contenuto" data-t="skip">Vai al contenuto</a>
+
+<header class="top">
+  <a class="name" href="./">Home</a>
+  <div class="menu" id="menu">
+    <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu-list"><span>Menu</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>
+    <nav class="menu-list" id="menu-list" aria-label="Sezioni" data-t-label="menuLabel">
+      <ul>
+        <li><a href="./#profilo" data-t="navProfile">Profilo</a></li>
+        <li><a href="./#progetti" aria-current="true" data-t="navWork">Progetti</a></li>
+        <li><a href="./#studi" data-t="navStudy">Studi</a></li>
+        <li><a href="./#contatti" data-t="navContact">Contatti</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="lang" role="group" aria-label="Lingua del sito" data-t-label="langLabel">
+    <button type="button" lang="it" data-lang="it" aria-pressed="true"><abbr title="Italiano">IT</abbr><span>Italiano</span></button>
+    <button type="button" lang="en" data-lang="en" aria-pressed="false"><abbr title="English">EN</abbr><span>English</span></button>
+  </div>
+</header>
+
+<main id="contenuto">
+<article class="part page">
+  <div class="masthead">
+    <canvas class="contours" aria-hidden="true"></canvas>
+    <h1 class="title" lang="it">Puniscici</h1>
+    <p><a href="./#progetti" data-t="backWork">Torna ai progetti</a></p>
+  </div>
+
+  <div class="block first">
+    <div class="entries">
+      <div class="entry">
+        <p class="say" data-t="punSay">Gioco di carte per serate tra adulti, da fare con un solo telefono che passa di mano in mano. Si apre dal browser, senza account.</p>
+        <p class="note">
+          <span data-t="punNote">2026. HTML, CSS e JavaScript, senza librerie.</span>
+          <a href="https://puniscici.mattts.it">puniscici.mattts.it</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="h-gioco">
+    <h2 id="h-gioco" data-t="punPlayTitle">Come si gioca</h2>
+    <div class="entries">
+      <div class="entry">
+        <p class="say" data-t="punPlay">A ogni turno si pescano una Sfida e uno Snag, una complicazione da rispettare nello stesso momento. Chi ce la fa prende un punto, chi non ce la fa riceve una Penitenza.</p>
+        <p class="note" data-t="punPlayNote">Vince chi arriva per primo a 5 punti. Il traguardo si può cambiare, o togliere del tutto.</p>
+      </div>
+      <div class="entry">
+        <p class="say" data-t="punFree">Nessuno è obbligato a fare nulla: le carte si possono cambiare, il turno si può saltare e la Penitenza si può rifiutare.</p>
+        <p class="note" data-t="punFreeNote">All’inizio si cambiano fino a tre carte per turno, e chi salta o rifiuta perde un punto. Anche queste regole si possono cambiare.</p>
+      </div>
+      <div class="entry">
+        <p class="say" data-t="punPeople">Si gioca da 2 a 25 persone, che possono entrare o uscire anche a partita iniziata. Si può dare una Penitenza a un altro giocatore quando si vuole, o lasciarla in sospeso per dopo.</p>
+        <p class="note" data-t="punPeopleNote">Per le sfide a tempo c’è un timer da 30 secondi.</p>
+      </div>
+      <div class="entry">
+        <p class="say" data-t="punCards">Le carte sono 265, in quattro mazzi che si attivano e si disattivano. Se ne possono scrivere di nuove, e quelle del gioco si possono modificare o escludere.</p>
+        <p class="note" data-t="punCardsNote">Due modalità, Classica e +18, entrambe solo per maggiorenni.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-fatto">
+    <h2 id="h-fatto" data-t="builtTitle">Com’è fatto</h2>
+    <div class="entries">
+      <div class="entry">
+        <p class="say" data-t="punBuilt">Il gioco è scritto senza librerie. Le regole, i testi delle carte e l’aspetto stanno in file separati, così si può cambiare una carta senza toccare il resto.</p>
+        <p class="note" data-t="punBuiltNote">Anche il personaggio, un papà con la pantofola, è un disegno SVG creato dal codice.</p>
+      </div>
+      <div class="entry">
+        <p class="say" data-t="punOffline">Dopo la prima apertura funziona anche senza internet, perché una copia del gioco resta sul dispositivo. Quando c’è connessione, si aggiorna da sola.</p>
+        <p class="note" data-t="punOfflineNote">Su iPhone e Android si può installare come app, dal browser.</p>
+      </div>
+      <div class="entry">
+        <p class="say" data-t="punSave">La partita si salva a ogni mossa: si può chiudere il gioco e riprendere più tardi.</p>
+        <p class="note" data-t="punSaveNote">Nomi, punti e carte aggiunte restano sul dispositivo e non vengono inviati a nessuno.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-scrivimi">
+    <h2 id="h-scrivimi" data-t="writeTitle">Scrivimi</h2>
+    <div class="entries">
+      <div class="entry">
+        <div>
+          <p class="say" data-t="punWrite">Scrivimi se hai un’idea per una carta o per una regola, o se trovi un errore.</p>
+          <p class="reach"><a href="mailto:info@mattts.it?subject=Puniscici" data-t="writeMail">Scrivi a info@mattts.it</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>
+</main>
+
+<footer class="foot">
+  <div>
+    <p class="foot-name">Mattia Siena</p>
+    <p data-t="role">Sviluppo software e reti</p>
+    <p class="foot-mail"><a href="mailto:info@mattts.it">info@mattts.it</a></p>
+  </div>
+  <nav aria-label="Altri collegamenti" data-t-label="footLabel">
+    <a href="./#profilo" data-t="navProfile">Profilo</a>
+    <a href="./#progetti" data-t="navWork">Progetti</a>
+    <a href="./#studi" data-t="navStudy">Studi</a>
+    <a href="./#contatti" data-t="navContact">Contatti</a>
+  </nav>
+  <a class="up" href="#top"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.5v-9M2 5.5l4-4 4 4"/></svg><span data-t="backTop">Torna su</span></a>
+  <div class="legal">
+    <div>
+      <h2 class="foot-title" data-t="rightsTitle">Diritti</h2>
+      <p>© 2026 Mattia Siena. <span data-t="rights">Tutti i diritti riservati su testi, grafica e codice di questo sito.</span></p>
+    </div>
+    <div class="legal-two">
+      <div>
+        <h2 class="foot-title" lang="en">Privacy</h2>
+        <p data-t="privacy">Non raccolgo dati: qui non ci sono moduli, statistiche o pubblicità. GitHub, che ospita le pagine, registra però l’indirizzo IP di chi le visita, per motivi di sicurezza.</p>
+        <p class="legal-links"><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" data-t="privacyGithub">Privacy di GitHub</a></p>
+      </div>
+      <div>
+        <h2 class="foot-title" data-t="cookieTitle">Cookie</h2>
+        <p data-t="cookie">Questo sito non usa cookie. Nel tuo browser salva solo la lingua che scegli e lo stato delle animazioni: servono a farlo funzionare e non vengono inviati a nessuno.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/en.js?v=14"></script>
+<script src="js/main.js?v=14"></script>
+<script src="js/menu.js?v=14"></script>
+<script src="js/contours.js?v=14"></script>
+</body>
+</html>
