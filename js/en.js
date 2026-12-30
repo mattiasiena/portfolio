@@ -65,7 +65,6 @@ window.EN = {
   builtTitle: "How it’s built",
   writeTitle: "Get in touch",
   writeMail: "Write to info@mattts.it",
-  writeNote: "The link opens your email app.",
 
   /* Pagina di Calendario (calendario.html) */
   calSay: "A desktop app that keeps your events in one calendar. The data stays on your computer and isn’t synced with other devices.",
