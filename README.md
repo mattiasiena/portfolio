@@ -33,9 +33,9 @@ Two projects so far:
 
 ![Projects section: Calendario and Puniscici, each with a description and the technologies used](docs/projects.jpg)
 
-The note next to each project links to its own page, with a longer description and a link to write an email about it: [`calendario.html`](calendario.html) also says how the app can be adapted, and [`puniscici.html`](puniscici.html) explains how to play and invites visitors to ask for a game of their own.
+The note next to each project links to its own page, with a longer description and a link to write an email about it: [`calendario.html`](calendario.html) also shows screenshots of the app and says how it can be adapted, and [`puniscici.html`](puniscici.html) explains how to play and invites visitors to ask for a game of their own.
 
-![Calendario page: what the app does, how it is built, how it can be adapted and an email link](docs/project-page.jpg)
+![Top of the Calendario page: a short description, the month view of the app and its home screen](docs/project-page.jpg)
 
 ### Education
 
@@ -125,6 +125,7 @@ If any of this changes, for example by adding analytics, the notes in the footer
 ├── js/contours.js    Animated background
 ├── js/cube.js        Four-dimensional cube
 ├── fonts/            JetBrains Mono and its licence
+├── img/              Screenshots of the projects
 ├── favicon.svg
 ├── profilo.html      Old addresses: each one leads
 ├── progetti.html     to its section of index.html
@@ -157,6 +158,7 @@ GitHub Pages publishes the `main` branch at [mattts.it](https://mattts.it): ever
 - **Text:** change the Italian in the HTML page and the English in `js/en.js`, under the same key.
 - **Styles and scripts:** after changing a file in `css/` or `js/`, raise the number after `?v=` in every link in `index.html`, `calendario.html` and `puniscici.html`. Browsers keep these files for ten minutes, and the new number makes them fetch the new ones at once. This includes `js/en.js`.
 - **Projects:** each one is an `<article>` in the Projects section. To add another, copy the Puniscici one and give its texts new keys, in `js/en.js` too. To give it a page too, copy `calendario.html`, change the name in `data-page` and add its title and description to `pages` in `js/en.js`.
+- **Images:** they go in `img/`, as WebP. On the Calendario page each one also has a narrower crop for phones, with `-telefono` in its name. The description goes in `alt`, and its English version in `js/en.js`, under the key in `data-t-alt`. The events in the screenshots are made up.
 - **Header and footer:** they are repeated in `calendario.html` and `puniscici.html`. Change them there too.
 - **Sections:** each one is a `<section class="part">` with an `id`. A new one also needs a link in the menu and in the footer.
 - **Text size:** all the text has the same size, the `--text` variable at the top of `css/style.css`. Only the main titles are larger and the notes (`class="note"`) smaller. Headings in the left column (`h3`) stand out by weight: they are bold, like the section titles.

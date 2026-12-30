@@ -7,12 +7,14 @@
 
   const description = document.querySelector('meta[name="description"]');
   const texts = [...document.querySelectorAll("[data-t]")];
-  const labels = [...document.querySelectorAll("[data-t-label]")];
+  // Testi che stanno in un attributo: aria-label e, per le immagini, alt
+  const labels = [["data-t-label", "aria-label"], ["data-t-alt", "alt"]].flatMap(([from, attr]) =>
+    [...document.querySelectorAll(`[${from}]`)].map((el) => ({ el, attr, key: el.getAttribute(from) })));
   const buttons = [...document.querySelectorAll("[data-lang]")];
 
   const IT = {};
   texts.forEach((el) => { IT[el.dataset.t] = el.textContent.replace(/[ \t\r\n]+/g, " ").trim(); });
-  labels.forEach((el) => { IT[el.dataset.tLabel] = el.getAttribute("aria-label").replace(/\s+/g, " "); });
+  labels.forEach(({ el, attr, key }) => { IT[key] = el.getAttribute(attr).replace(/\s+/g, " "); });
 
   const words = { it: IT, en: EN };
   const head = { it: [document.title, description.content], en: EN.pages?.[root.dataset.page || "home"] };
@@ -26,7 +28,7 @@
     root.lang = lang;
     [document.title, description.content] = head[lang] ?? head.it;
     texts.forEach((el) => { el.textContent = say(lang, el.dataset.t); });
-    labels.forEach((el) => { el.setAttribute("aria-label", say(lang, el.dataset.tLabel)); });
+    labels.forEach(({ el, attr, key }) => { el.setAttribute(attr, say(lang, key)); });
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   }
 

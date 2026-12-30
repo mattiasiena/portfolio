@@ -1,5 +1,5 @@
 /* Testi inglesi del sito.
-   Ogni chiave corrisponde a un data-t (o data-t-label) in index.html, calendario.html o puniscici.html. */
+   Ogni chiave corrisponde a un data-t (o data-t-label, data-t-alt) in index.html, calendario.html o puniscici.html. */
 window.EN = {
   /* Titolo della scheda e descrizione per i motori di ricerca, una riga per pagina */
   pages: {
@@ -73,6 +73,11 @@ window.EN = {
   /* Pagina di Calendario (calendario.html) */
   calSay: "A desktop app that keeps your events in one calendar. The data stays on your computer and isn’t synced with other devices.",
   calNote: "2026. TypeScript, Electron, React, FullCalendar and SQLite. Interface in Italian.",
+  calShots: "The pictures show the Windows version, with sample events.",
+  calMonthAlt: "November in Calendario, with each day’s events",
+  calHomeAlt: "The home screen, with the date and today’s events in order of time",
+  calEditAlt: "The window for editing an event, with title, description and the Delete, Cancel and Save buttons",
+  calNotesAlt: "The notepad with a note open, listing the equipment and the plan for the day",
   calDoesTitle: "What it does",
   calDoes: "The home screen shows today’s and tomorrow’s events. The calendar can be viewed by month, week or day.",
   calDoesNote: "At midnight the home screen updates by itself.",

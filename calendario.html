@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://mattts.it/calendario.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=16">
+  <link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
 
@@ -56,20 +56,41 @@
     </div>
   </div>
 
+  <!-- Immagini in img/: per ognuna c'è un ritaglio più stretto per il telefono (-telefono) -->
+  <figure class="cover">
+    <picture>
+      <source media="(max-width: 640px)" srcset="img/calendario-mese-telefono.webp" width="1040" height="1094">
+      <img class="shot" src="img/calendario-mese.webp" alt="Il mese di novembre in Calendario, con gli impegni di ogni giorno" data-t-alt="calMonthAlt" width="2304" height="1440">
+    </picture>
+    <figcaption class="note" data-t="calShots">Le immagini mostrano la versione per Windows, con impegni di esempio.</figcaption>
+  </figure>
+
   <section class="block" aria-labelledby="h-cosa">
     <h2 id="h-cosa" data-t="calDoesTitle">Cosa fa</h2>
     <div class="entries">
       <div class="entry">
         <p class="say" data-t="calDoes">La schermata iniziale mostra gli impegni di oggi e di domani. Il calendario si può vedere per mese, per settimana o per giorno.</p>
         <p class="note" data-t="calDoesNote">A mezzanotte la schermata iniziale si aggiorna da sola.</p>
+        <picture>
+          <source media="(max-width: 640px)" srcset="img/calendario-home-telefono.webp" width="800" height="776">
+          <img class="shot" src="img/calendario-home.webp" alt="La schermata iniziale, con la data e gli impegni di oggi in ordine di orario" data-t-alt="calHomeAlt" width="1840" height="776" loading="lazy">
+        </picture>
       </div>
       <div class="entry">
         <p class="say" data-t="calEdit">Un doppio clic su un giorno o su un orario crea un impegno, con un titolo e una descrizione facoltativa. Per spostarlo si trascina, per cambiarne la durata si tira il bordo.</p>
         <p class="note" data-t="calEditNote">Con un clic sull’impegno si modifica o si elimina. Prima di eliminarlo, il programma chiede conferma.</p>
+        <picture>
+          <source media="(max-width: 640px)" srcset="img/calendario-modifica-telefono.webp" width="920" height="698">
+          <img class="shot" src="img/calendario-modifica.webp" alt="La finestra per modificare un impegno, con titolo, descrizione e i pulsanti Elimina, Annulla e Salva" data-t-alt="calEditAlt" width="1840" height="1240" loading="lazy">
+        </picture>
       </div>
       <div class="entry">
         <p class="say" data-t="calNotes">C’è anche un blocco note: la prima riga fa da titolo e il testo si salva da solo mentre si scrive.</p>
         <p class="note" data-t="calNotesNote">Nella versione per Windows.</p>
+        <picture>
+          <source media="(max-width: 640px)" srcset="img/calendario-note-telefono.webp" width="1040" height="1094">
+          <img class="shot" src="img/calendario-note.webp" alt="Il blocco note con una nota aperta, che elenca l’attrezzatura e il programma della giornata" data-t-alt="calNotesAlt" width="1840" height="1240" loading="lazy">
+        </picture>
       </div>
       <div class="entry">
         <p class="say" data-t="calTray">Chiusa la finestra, il programma resta attivo tra le icone di sistema e si riapre da lì.</p>
@@ -146,9 +167,9 @@
   </div>
 </footer>
 
-<script src="js/en.js?v=16"></script>
-<script src="js/main.js?v=16"></script>
-<script src="js/menu.js?v=16"></script>
-<script src="js/contours.js?v=16"></script>
+<script src="js/en.js?v=17"></script>
+<script src="js/main.js?v=17"></script>
+<script src="js/menu.js?v=17"></script>
+<script src="js/contours.js?v=17"></script>
 </body>
 </html>

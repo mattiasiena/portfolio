@@ -294,7 +294,17 @@ h4 + p { margin-top: 10px; color: var(--mute); text-wrap: balance; }
 .note { max-width: 24em; font-size: 0.875rem; line-height: 1.6; letter-spacing: 0; color: var(--mute); }
 .note a { display: block; width: fit-content; padding: 4px 0; }
 .reach { margin-top: 16px; font-weight: 500; }
-.shot { display: block; width: 100%; height: auto; margin-top: 20px; }
+/* Immagini dei progetti: .shot sta in fondo a una .entry, .cover è quella grande sotto l'introduzione */
+.shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.entry > picture, .entry > .shot { grid-column: 1 / -1; margin-top: 28px; }
+.entry:has(.shot) + .entry { margin-top: 28px; }
+.cover { padding: 0 var(--gutter); margin-top: var(--lead); }
+.cover .note { max-width: none; margin-top: 12px; }
+/* Schermi molto larghi: a tutta larghezza sarebbe più alta dello schermo, quindi si allinea alle altre */
+@media (min-width: 1600px) {
+  .cover { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--col); }
+  .cover > * { grid-column: 2; }
+}
 
 .ledger { row-gap: 0; text-wrap: balance; }
 .ledger .entry { padding: 15px 0; border-top: 1px solid var(--line); }
