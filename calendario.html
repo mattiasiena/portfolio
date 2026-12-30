@@ -9,12 +9,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Calendario | Mattia Siena</title>
-  <meta name="description" content="Calendario, app per Windows e Linux di Mattia Siena: cosa fa e com’è fatta.">
+  <meta name="description" content="Calendario, app per Windows e Linux di Mattia Siena: cosa fa, com’è fatta e come si può personalizzare.">
   <meta name="theme-color" content="#23172a">
   <link rel="canonical" href="https://mattts.it/calendario.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 
@@ -60,8 +60,20 @@
     <h2 id="h-cosa" data-t="calDoesTitle">Cosa fa</h2>
     <div class="entries">
       <div class="entry">
-        <p class="say" data-t="calDoes">La schermata iniziale mostra gli impegni di oggi e di domani. Nel calendario si passa dal mese alla settimana o al giorno, e un impegno si sposta trascinandolo.</p>
-        <p class="note" data-t="calDoesNote">Chiusa la finestra, il programma resta attivo tra le icone di sistema.</p>
+        <p class="say" data-t="calDoes">La schermata iniziale mostra gli impegni di oggi e di domani. Il calendario si può vedere per mese, per settimana o per giorno.</p>
+        <p class="note" data-t="calDoesNote">A mezzanotte la schermata iniziale si aggiorna da sola.</p>
+      </div>
+      <div class="entry">
+        <p class="say" data-t="calEdit">Un doppio clic su un giorno o su un orario crea un impegno, con un titolo e una descrizione facoltativa. Per spostarlo si trascina, per cambiarne la durata si tira il bordo.</p>
+        <p class="note" data-t="calEditNote">Con un clic sull’impegno si modifica o si elimina. Prima di eliminarlo, il programma chiede conferma.</p>
+      </div>
+      <div class="entry">
+        <p class="say" data-t="calNotes">C’è anche un blocco note: la prima riga fa da titolo e il testo si salva da solo mentre si scrive.</p>
+        <p class="note" data-t="calNotesNote">Nella versione per Windows.</p>
+      </div>
+      <div class="entry">
+        <p class="say" data-t="calTray">Chiusa la finestra, il programma resta attivo tra le icone di sistema e si riapre da lì.</p>
+        <p class="note" data-t="calTrayNote">Se lo si avvia una seconda volta, torna in primo piano la finestra già aperta.</p>
       </div>
     </div>
   </section>
@@ -71,7 +83,15 @@
     <div class="entries">
       <div class="entry">
         <p class="say" data-t="calBuilt">Il codice è diviso in tre parti: il processo principale, che gestisce la finestra e il database, l’interfaccia in React e un ponte sicuro che le collega.</p>
-        <p class="note" data-t="calBuiltNote">Tipi controllati con TypeScript e test automatici.</p>
+        <p class="note" data-t="calBuiltNote">L’interfaccia non tocca i file: attraverso il ponte può chiedere solo operazioni precise, come leggere, salvare o eliminare un impegno.</p>
+      </div>
+      <div class="entry">
+        <p class="say" data-t="calData">Gli impegni sono salvati in un database SQLite sul computer. Quando il programma si aggiorna, il database si adatta alla versione nuova e i dati restano.</p>
+        <p class="note" data-t="calDataNote">Nessun account e nessun dato inviato online.</p>
+      </div>
+      <div class="entry">
+        <p class="say" data-t="calTests">TypeScript controlla i tipi prima di ogni compilazione, e i test automatici verificano i calcoli su date e orari.</p>
+        <p class="note" data-t="calTestsNote">Il calendario usa la libreria FullCalendar.</p>
       </div>
     </div>
   </section>
@@ -80,8 +100,12 @@
     <h2 id="h-scrivimi" data-t="writeTitle">Scrivimi</h2>
     <div class="entries">
       <div class="entry">
+        <p class="say" data-t="calCustom">Il programma si può adattare alle tue esigenze: testi, colori, informazioni da salvare per ogni impegno, schermate e funzioni nuove.</p>
+        <p class="note" data-t="calCustomNote">Per esempio, per le prenotazioni di un’attività, i turni o le scadenze.</p>
+      </div>
+      <div class="entry">
         <div>
-          <p class="say" data-t="calWrite">Vuoi sapere altro su Calendario? Scrivimi una mail.</p>
+          <p class="say" data-t="calWrite">Scrivimi come lo useresti, su quale computer e cosa vorresti cambiare.</p>
           <p class="reach"><a href="mailto:info@mattts.it?subject=Calendario" data-t="writeMail">Scrivi a info@mattts.it</a></p>
         </div>
         <p class="note" data-t="writeNote">Il link apre il tuo programma di posta.</p>
@@ -123,9 +147,9 @@
   </div>
 </footer>
 
-<script src="js/en.js?v=10"></script>
-<script src="js/main.js?v=10"></script>
-<script src="js/menu.js?v=10"></script>
-<script src="js/contours.js?v=10"></script>
+<script src="js/en.js?v=11"></script>
+<script src="js/main.js?v=11"></script>
+<script src="js/menu.js?v=11"></script>
+<script src="js/contours.js?v=11"></script>
 </body>
 </html>

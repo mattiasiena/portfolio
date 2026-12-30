@@ -4,7 +4,7 @@ window.EN = {
   /* Titolo della scheda e descrizione per i motori di ricerca, una riga per pagina */
   pages: {
     home: ["Mattia Siena | Software development and networks", "Mattia Siena studies computer science in Bari, Italy, and is looking for a first role in software development or network management. Projects, education and contact."],
-    calendario: ["Calendario | Mattia Siena", "Calendario, a Windows and Linux app by Mattia Siena: what it does and how it’s built."]
+    calendario: ["Calendario | Mattia Siena", "Calendario, a Windows and Linux app by Mattia Siena: what it does, how it’s built and how it can be adapted."]
   },
 
   /* Header, menu e footer */
@@ -71,11 +71,23 @@ window.EN = {
   calSay: "A desktop app that keeps your events in one calendar. The data stays on your computer and isn’t synced with other devices.",
   calNote: "2026. TypeScript, Electron, React, FullCalendar and SQLite. Interface in Italian.",
   calDoesTitle: "What it does",
-  calDoes: "The home screen shows today’s and tomorrow’s events. In the calendar you can switch between month, week and day, and move an event by dragging it.",
-  calDoesNote: "After you close the window, the app keeps running in the system tray.",
+  calDoes: "The home screen shows today’s and tomorrow’s events. The calendar can be viewed by month, week or day.",
+  calDoesNote: "At midnight the home screen updates by itself.",
+  calEdit: "Double-click a day or a time to create an event, with a title and an optional description. Drag it to move it, or pull its edge to change how long it lasts.",
+  calEditNote: "Click an event to edit or delete it. The app asks for confirmation before deleting.",
+  calNotes: "There’s a notepad too: the first line is the title, and the text saves itself as you type.",
+  calNotesNote: "In the Windows version.",
+  calTray: "After you close the window, the app keeps running in the system tray, and you can reopen it from there.",
+  calTrayNote: "If you start it a second time, the window that’s already open comes to the front.",
   calBuilt: "The code has three parts: the main process, which handles the window and the database, the React interface, and a secure bridge between them.",
-  calBuiltNote: "Types checked with TypeScript, and automated tests.",
-  calWrite: "Want to know more about Calendario? Send me an email.",
+  calBuiltNote: "The interface doesn’t touch any files: through the bridge it can only ask for specific operations, such as reading, saving or deleting an event.",
+  calData: "Events are saved in an SQLite database on your computer. When the app is updated, the database adapts to the new version and the data is kept.",
+  calDataNote: "No account, and no data sent online.",
+  calTests: "TypeScript checks the types before every build, and automated tests verify the date and time calculations.",
+  calTestsNote: "The calendar uses the FullCalendar library.",
+  calCustom: "The app can be adapted to your needs: wording, colours, the details saved for each event, new screens and new features.",
+  calCustomNote: "For example, for a business’s bookings, shifts or deadlines.",
+  calWrite: "Tell me how you’d use it, on which computer, and what you’d like to change.",
 
   /* Studi */
   degreeName: "Computer Science and Software Production Technologies",
