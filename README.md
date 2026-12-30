@@ -31,7 +31,7 @@ Two projects so far:
 - **Calendario**, a desktop calendar for [Windows](https://github.com/mattiasiena/P1_calender) and [Linux](https://github.com/mattiasiena/P1_Calender_Linux), made with TypeScript, Electron, React and SQLite.
 - **[Puniscici](https://puniscici.mattts.it)**, a party card game for adults that runs in the browser, made with HTML, CSS and JavaScript ([code](https://github.com/mattiasiena/Puniscici)).
 
-![Projects section: Calendario and Puniscici, each with a description, the technologies used and its links](docs/projects.jpg)
+![Projects section: Calendario and Puniscici, each with a description and the technologies used](docs/projects.jpg)
 
 ### Education
 
