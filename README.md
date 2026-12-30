@@ -4,13 +4,13 @@ Personal portfolio of [Mattia Siena](https://www.linkedin.com/in/mattia-siena-35
 
 **Live site: [mattts.it](https://mattts.it)** ([English](https://mattts.it/?lang=en), [Italian](https://mattts.it/?lang=it))
 
-It is a static, single-page site in Italian and English, written in plain HTML, CSS and JavaScript. There is no framework, no dependency to install and no build step.
+It is a static site in Italian and English: one main page, plus a page about one of the projects. It is written in plain HTML, CSS and JavaScript. There is no framework, no dependency to install and no build step.
 
 ![Home: on the left the name Mattia Siena and the sentence “I’m looking for my first role in software development or network management”, on the right a four-dimensional cube, on a dark plum background with thin contour lines](docs/home.jpg)
 
 ## Sections
 
-Everything is in [`index.html`](index.html). The header stays at the top while scrolling and holds the link to the start of the page, a drop-down menu with the four sections, and the language switch. The menu underlines the section being read.
+The sections are all in [`index.html`](index.html). The header stays at the top while scrolling and holds the link to the start of the page, a drop-down menu with the four sections, and the language switch. The menu underlines the section being read.
 
 The screenshots show the English version.
 
@@ -32,6 +32,10 @@ Two projects so far:
 - **[Puniscici](https://puniscici.mattts.it)**, a party card game for adults that runs in the browser, made with HTML, CSS and JavaScript ([code](https://github.com/mattiasiena/Puniscici)).
 
 ![Projects section: Calendario and Puniscici, each with a description and the technologies used](docs/projects.jpg)
+
+The note next to Calendario links to its own page, [`calendario.html`](calendario.html), with a longer description, the links to the code and a link to write an email about it.
+
+![Calendario page: what the app does, the Windows and Linux versions, how it is built, the next step and an email link](docs/project-page.jpg)
 
 ### Education
 
@@ -86,7 +90,7 @@ The terrain changes slowly, so it is redrawn at most 30 times a second, and only
 
 ## Two languages
 
-- Italian text lives in `index.html`, so the site can be read even without JavaScript.
+- Italian text lives in the HTML pages, so the site can be read even without JavaScript.
 - English text lives in [`js/en.js`](js/en.js). Each entry matches a `data-t` attribute in the HTML.
 - On the first visit the site follows the browser language: Italian if the browser is in Italian, English otherwise. After that it remembers the visitor's choice.
 - Adding `?lang=en` or `?lang=it` to the address opens the site in that language, which is handy for sharing.
@@ -110,7 +114,8 @@ If any of this changes, for example by adding analytics, the notes in the footer
 ## Structure
 
 ```
-├── index.html        The whole site, in Italian
+├── index.html        Main page, with all the sections, in Italian
+├── calendario.html   Page about Calendario
 ├── css/style.css     Styles, with the page colours at the top of the file
 ├── js/main.js        Language switch
 ├── js/en.js          English text
@@ -147,9 +152,10 @@ GitHub Pages publishes the `main` branch at [mattts.it](https://mattts.it): ever
 
 ## Editing
 
-- **Text:** change the Italian in `index.html` and the English in `js/en.js`, under the same key.
-- **Styles and scripts:** after changing a file in `css/` or `js/`, raise the number after `?v=` in every link in `index.html`. Browsers keep these files for ten minutes, and the new number makes them fetch the new ones at once. This includes `js/en.js`.
-- **Projects:** each one is an `<article>` in the Projects section. To add another, copy the first and give its texts new keys, in `js/en.js` too.
+- **Text:** change the Italian in the HTML page and the English in `js/en.js`, under the same key.
+- **Styles and scripts:** after changing a file in `css/` or `js/`, raise the number after `?v=` in every link in `index.html` and in `calendario.html`. Browsers keep these files for ten minutes, and the new number makes them fetch the new ones at once. This includes `js/en.js`.
+- **Projects:** each one is an `<article>` in the Projects section. To add another, copy the first and give its texts new keys, in `js/en.js` too. To give it a page too, copy `calendario.html`, change the name in `data-page` and add its title and description to `pages` in `js/en.js`.
+- **Header and footer:** they are repeated in `calendario.html`. Change them there too.
 - **Sections:** each one is a `<section class="part">` with an `id`. A new one also needs a link in the menu and in the footer.
 - **Text size:** all the text has the same size, the `--text` variable at the top of `css/style.css`. Only the main titles are larger and the notes (`class="note"`) smaller. Headings in the left column (`h3`) stand out by weight: they are bold, like the section titles.
 - **Screenshots:** the images in `docs/` are not updated automatically. Take them again when the texts change.

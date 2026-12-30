@@ -151,7 +151,7 @@
       const top = start.getBoundingClientRect().top;
       origin = page.top + scrollY;
       shift = ((origin % CELL) + CELL) % CELL;
-      const under = canvas.closest(".home") ? -canvas.offsetTop : 0;   // quanto lo sfondo sale dietro all'header
+      const under = canvas.closest(".home, .page") ? -canvas.offsetTop : 0;   // quanto lo sfondo sale dietro all'header
       const wide = Math.min(text.width, width * 0.4 + 60);
       const high = all.bottom - top;
       quiet = {

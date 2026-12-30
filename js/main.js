@@ -15,7 +15,7 @@
   labels.forEach((el) => { IT[el.dataset.tLabel] = el.getAttribute("aria-label").replace(/\s+/g, " "); });
 
   const words = { it: IT, en: EN };
-  const head = { it: [document.title, description.content], en: EN.page };
+  const head = { it: [document.title, description.content], en: EN.pages?.[root.dataset.page || "home"] };
 
   const missing = Object.keys(IT).filter((key) => !(key in EN));
   if (missing.length) console.warn("Traduzioni mancanti in js/en.js:", missing.join(", "));

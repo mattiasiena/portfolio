@@ -22,7 +22,10 @@
 
   /* ---------- Sezione che si sta leggendo ---------- */
 
-  const links = [...document.querySelectorAll(".name, .menu-list a")];
+  // Nella pagina di un progetto le voci portano alla home: qui non c'è niente da seguire
+  const links = [...document.querySelectorAll(".name, .menu-list a")].filter((link) => link.hash && document.querySelector(link.hash));
+  if (!links.length) return;
+
   const titles = links.map((link) => {
     const section = document.querySelector(link.hash);
     return section.querySelector(".title") || section;

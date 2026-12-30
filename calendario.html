@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!--
+  Approfondimento su Calendario, aperto dalle note della sezione Progetti in index.html.
+  L'italiano si modifica qui, l'inglese in js/en.js alla stessa chiave (data-t="chiave").
+  Header, footer e numero dopo ?v= sono gli stessi di index.html: se li cambi lì, cambiali anche qui.
+-->
+<html lang="it" data-page="calendario">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendario | Mattia Siena</title>
+  <meta name="description" content="Calendario, app per Windows e Linux di Mattia Siena: cosa fa, le due versioni e com’è fatta.">
+  <meta name="theme-color" content="#23172a">
+  <link rel="canonical" href="https://mattts.it/calendario.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+
+<a class="skip" href="#contenuto" data-t="skip">Vai al contenuto</a>
+
+<header class="top">
+  <a class="name" href="./">Home</a>
+  <div class="menu" id="menu">
+    <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu-list"><span>Menu</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>
+    <nav class="menu-list" id="menu-list" aria-label="Sezioni" data-t-label="menuLabel">
+      <ul>
+        <li><a href="./#profilo" data-t="navProfile">Profilo</a></li>
+        <li><a href="./#progetti" aria-current="true" data-t="navWork">Progetti</a></li>
+        <li><a href="./#studi" data-t="navStudy">Studi</a></li>
+        <li><a href="./#contatti" data-t="navContact">Contatti</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="lang" role="group" aria-label="Lingua del sito" data-t-label="langLabel">
+    <button type="button" lang="it" data-lang="it" aria-pressed="true"><abbr title="Italiano">IT</abbr><span>Italiano</span></button>
+    <button type="button" lang="en" data-lang="en" aria-pressed="false"><abbr title="English">EN</abbr><span>English</span></button>
+  </div>
+</header>
+
+<main id="contenuto">
+<article class="part page">
+  <div class="masthead">
+    <canvas class="contours" aria-hidden="true"></canvas>
+    <h1 class="title" lang="it">Calendario</h1>
+    <p><a href="./#progetti" data-t="backWork">Torna ai progetti</a></p>
+  </div>
+
+  <div class="block first">
+    <div class="entries">
+      <div class="entry">
+        <p class="say" data-t="calSay">App per il computer che raccoglie gli impegni in un calendario. I dati restano sul dispositivo e non vengono sincronizzati con altri.</p>
+        <p class="note" data-t="calNote">2026. TypeScript, Electron, React, FullCalendar e SQLite.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="h-cosa">
+    <h2 id="h-cosa" data-t="calDoesTitle">Cosa fa</h2>
+    <div class="entries">
+      <div class="entry">
+        <p class="say" data-t="calDoes">La schermata iniziale mostra gli impegni di oggi e di domani. Nel calendario si passa dal mese alla settimana o al giorno, e un impegno si sposta trascinandolo.</p>
+        <p class="note" data-t="calDoesNote">Chiusa la finestra, il programma resta attivo tra le icone di sistema.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-versioni">
+    <h2 id="h-versioni" data-t="calTwoTitle">Due versioni</h2>
+    <div class="entries">
+      <div class="entry">
+        <div>
+          <h3 class="sub">Windows</h3>
+          <p data-t="calWin">Prenotazioni, con la durata che si cambia dal bordo, e un blocco note che si salva da solo mentre si scrive.</p>
+        </div>
+        <p class="note">
+          <span data-t="calWinNote">Per Windows 10 e 11 a 64 bit.</span>
+          <a href="https://github.com/mattiasiena/P1_calender" data-t="calWinCode">Codice per Windows</a>
+        </p>
+      </div>
+      <div class="entry">
+        <div>
+          <h3 class="sub">Linux</h3>
+          <p data-t="calLinux">Eventi, scadenze e promemoria, con un colore per ogni tipologia. Gli avvisi arrivano anche a finestra chiusa.</p>
+        </div>
+        <p class="note">
+          <span data-t="calLinuxNote">Pacchetti deb e AppImage, provati in automatico su Ubuntu.</span>
+          <a href="https://github.com/mattiasiena/P1_Calender_Linux" data-t="calLinuxCode">Codice per Linux</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-fatto">
+    <h2 id="h-fatto" data-t="builtTitle">Com’è fatto</h2>
+    <div class="entries">
+      <div class="entry">
+        <p class="say" data-t="calBuilt">Il codice è diviso in tre parti: il processo principale, che gestisce la finestra e il database, l’interfaccia in React e un ponte sicuro che le collega.</p>
+        <p class="note" data-t="calBuiltNote">Tipi controllati con TypeScript e test automatici.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-prossimo">
+    <h2 id="h-prossimo" data-t="calNextTitle">Prossimo passo</h2>
+    <div class="entries">
+      <div class="entry">
+        <p class="say" data-t="calNext">Una lista di cose da fare, con scadenza facoltativa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-scrivimi">
+    <h2 id="h-scrivimi" data-t="writeTitle">Scrivimi</h2>
+    <div class="entries">
+      <div class="entry">
+        <div>
+          <p class="say" data-t="calWrite">Vuoi sapere altro su Calendario? Scrivimi una mail.</p>
+          <p class="reach"><a href="mailto:info@mattts.it?subject=Calendario" data-t="writeMail">Scrivi a info@mattts.it</a></p>
+        </div>
+        <p class="note" data-t="writeNote">Il link apre il tuo programma di posta.</p>
+      </div>
+    </div>
+  </section>
+</article>
+</main>
+
+<footer class="foot">
+  <div>
+    <p class="foot-name">Mattia Siena</p>
+    <p data-t="role">Sviluppo software e reti</p>
+    <p class="foot-mail"><a href="mailto:info@mattts.it">info@mattts.it</a></p>
+  </div>
+  <nav aria-label="Altri collegamenti" data-t-label="footLabel">
+    <a href="./#profilo" data-t="navProfile">Profilo</a>
+    <a href="./#progetti" data-t="navWork">Progetti</a>
+    <a href="./#studi" data-t="navStudy">Studi</a>
+    <a href="./#contatti" data-t="navContact">Contatti</a>
+  </nav>
+  <a class="up" href="#top"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.5v-9M2 5.5l4-4 4 4"/></svg><span data-t="backTop">Torna su</span></a>
+  <div class="legal">
+    <div>
+      <h2 class="foot-title" data-t="rightsTitle">Diritti</h2>
+      <p>© 2026 Mattia Siena. <span data-t="rights">Tutti i diritti riservati su testi, grafica e codice di questo sito.</span></p>
+    </div>
+    <div class="legal-two">
+      <div>
+        <h2 class="foot-title" lang="en">Privacy</h2>
+        <p data-t="privacy">Non raccolgo dati: qui non ci sono moduli, statistiche o pubblicità. GitHub, che ospita le pagine, registra però l’indirizzo IP di chi le visita, per motivi di sicurezza.</p>
+        <p class="legal-links"><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" data-t="privacyGithub">Privacy di GitHub</a></p>
+      </div>
+      <div>
+        <h2 class="foot-title" data-t="cookieTitle">Cookie</h2>
+        <p data-t="cookie">Questo sito non usa cookie. Nel tuo browser salva solo la lingua che scegli e lo stato delle animazioni: servono a farlo funzionare e non vengono inviati a nessuno.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/en.js?v=9"></script>
+<script src="js/main.js?v=9"></script>
+<script src="js/menu.js?v=9"></script>
+<script src="js/contours.js?v=9"></script>
+</body>
+</html>

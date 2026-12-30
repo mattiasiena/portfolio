@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <!--
-  Il sito è tutto in questa pagina: ogni sezione ha un id, usato dal menu e dal footer.
+  Tutte le sezioni del sito sono in questa pagina: ognuna ha un id, usato dal menu e dal footer.
+  Calendario ha anche una pagina di approfondimento, calendario.html.
+  Header e footer sono ripetuti in quella pagina: se li cambi qui, cambiali anche lì.
   TESTI
   - L'italiano si modifica qui, direttamente nell'HTML.
   - L'inglese si modifica in js/en.js, alla stessa chiave (data-t="chiave").
   VERSIONE
-  - Se cambi un file in css/ o js/, aumenta il numero dopo ?v= in tutti i link qui sotto:
-    così chi ha già visitato il sito riceve subito i file nuovi, senza svuotare la cache.
+  - Se cambi un file in css/ o js/, aumenta il numero dopo ?v= in tutti i link qui sotto
+    e in calendario.html: così chi ha già visitato il sito riceve subito i file nuovi, senza svuotare la cache.
 -->
 <html lang="it">
 <head>
@@ -18,7 +20,7 @@
   <link rel="canonical" href="https://mattts.it/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 
@@ -130,7 +132,10 @@
     <div class="entries">
       <div class="entry">
         <p class="say" data-t="p1What">App per Windows e Linux che raccoglie impegni, scadenze e promemoria in un solo calendario. Gli avvisi arrivano anche a finestra chiusa e i dati restano sul computer.</p>
-        <p class="note" data-t="p1Note">2026. TypeScript, Electron, React e SQLite.</p>
+        <p class="note">
+          <span data-t="p1Note">2026. TypeScript, Electron, React e SQLite.</span>
+          <a href="calendario.html" data-t="p1More">Scopri di più su Calendario</a>
+        </p>
       </div>
     </div>
   </article>
@@ -246,10 +251,10 @@
   </div>
 </footer>
 
-<script src="js/en.js?v=8"></script>
-<script src="js/main.js?v=8"></script>
-<script src="js/menu.js?v=8"></script>
-<script src="js/contours.js?v=8"></script>
-<script src="js/cube.js?v=8"></script>
+<script src="js/en.js?v=9"></script>
+<script src="js/main.js?v=9"></script>
+<script src="js/menu.js?v=9"></script>
+<script src="js/contours.js?v=9"></script>
+<script src="js/cube.js?v=9"></script>
 </body>
 </html>
