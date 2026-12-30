@@ -110,7 +110,10 @@ window.EN = {
   punOfflineNote: "On iPhone and Android it can be installed as an app, from the browser.",
   punSave: "The game is saved after every move, so you can close it and pick up later.",
   punSaveNote: "Names, points and added cards stay on your device and aren’t sent to anyone.",
-  punWrite: "Write to me if you have an idea for a card or a rule, or if you find a mistake.",
+  punGame: "If you’d like a game made for you, we can go through it together and shape it the way you want: rules, cards, graphics and modes.",
+  punGameNote: "For example, for a party, a group of friends or an event.",
+  punWrite: "Tell me what game you have in mind, for how many people and on which devices.",
+  punWriteNote: "You can also write to suggest a card or report a mistake in Puniscici.",
 
   /* Studi */
   degreeName: "Computer Science and Software Production Technologies",

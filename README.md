@@ -33,7 +33,7 @@ Two projects so far:
 
 ![Projects section: Calendario and Puniscici, each with a description and the technologies used](docs/projects.jpg)
 
-The note next to each project links to its own page, with a longer description and a link to write an email about it: [`calendario.html`](calendario.html) also says how the app can be adapted, and [`puniscici.html`](puniscici.html) explains how to play.
+The note next to each project links to its own page, with a longer description and a link to write an email about it: [`calendario.html`](calendario.html) also says how the app can be adapted, and [`puniscici.html`](puniscici.html) explains how to play and invites visitors to ask for a game of their own.
 
 ![Calendario page: what the app does, how it is built, how it can be adapted and an email link](docs/project-page.jpg)
 
