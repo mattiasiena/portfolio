@@ -34,7 +34,7 @@ window.EN = {
   cubeHelp: "Arrow keys to turn it, Shift and arrows to move it, plus and minus for the fourth dimension, space to stop it, Enter to bring it back to the centre.",
   hint: "Drag to turn it",
   say3: "I’m looking for my first role in software development or network management.",
-  homeProfile: "Read my profile",
+  homeCv: "Read my CV (PDF)",
   homeLinkedin: "Message me on LinkedIn",
 
   /* Profilo (note3 è anche nei Contatti) */
