@@ -295,7 +295,23 @@ h4 + p { margin-top: 10px; color: var(--mute); text-wrap: balance; }
 .note a { display: block; width: fit-content; padding: 4px 0; }
 .reach { margin-top: 16px; font-weight: 500; }
 /* Immagini dei progetti: .shot sta in fondo a una .entry, .cover è quella grande sotto l'introduzione */
-.shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+/* La cornice: bordo scuro con le curve di livello dello sfondo, un filo attorno all'immagine e gli angoli pesca.
+   --mat è la larghezza del bordo, --mark la lunghezza degli angoli. */
+.shot {
+  --mat: clamp(12px, 2vw, 28px); --mark: clamp(18px, 2.4vw, 34px);
+  display: block; width: 100%; height: auto; padding: var(--mat);
+  background:
+    linear-gradient(90deg, var(--link) var(--mark), transparent 0 calc(100% - var(--mark)), var(--link) 0) top / 100% 2px no-repeat,
+    linear-gradient(90deg, var(--link) var(--mark), transparent 0 calc(100% - var(--mark)), var(--link) 0) bottom / 100% 2px no-repeat,
+    linear-gradient(var(--link) var(--mark), transparent 0 calc(100% - var(--mark)), var(--link) 0) left / 2px 100% no-repeat,
+    linear-gradient(var(--link) var(--mark), transparent 0 calc(100% - var(--mark)), var(--link) 0) right / 2px 100% no-repeat,
+    linear-gradient(var(--deep), var(--deep)) content-box no-repeat,
+    linear-gradient(var(--line), var(--line)) -1px -1px / calc(100% + 2px) calc(100% + 2px) content-box border-box no-repeat,
+    url("../img/cornice.svg") center,
+    linear-gradient(var(--deep), var(--deep)) center / calc(100% - 2px) calc(100% - 2px) no-repeat,
+    var(--line);
+}
+.phones .shot { --mat: clamp(10px, 1vw, 18px); --mark: 18px; }
 .entry > picture, .entry > .shot { grid-column: 1 / -1; margin-top: 28px; }
 .entry:has(.shot) + .entry { margin-top: 28px; }
 /* Schermate da telefono, una accanto all'altra */
