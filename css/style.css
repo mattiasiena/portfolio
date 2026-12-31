@@ -298,6 +298,9 @@ h4 + p { margin-top: 10px; color: var(--mute); text-wrap: balance; }
 .shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .entry > picture, .entry > .shot { grid-column: 1 / -1; margin-top: 28px; }
 .entry:has(.shot) + .entry { margin-top: 28px; }
+/* Schermate da telefono, una accanto all'altra */
+.phones { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px var(--col); margin-top: 28px; }
+.phones .note { margin-top: 12px; }
 .cover { padding: 0 var(--gutter); margin-top: var(--lead); }
 .cover .note { max-width: none; margin-top: 12px; }
 /* Schermi molto larghi: a tutta larghezza sarebbe più alta dello schermo, quindi si allinea alle altre */
@@ -426,6 +429,13 @@ h4 + p { margin-top: 10px; color: var(--mute); text-wrap: balance; }
 
 @media (max-width: 640px) {
   .entry { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+  /* Le schermate da telefono scorrono di lato: la seconda che spunta fa capire che ce ne sono altre */
+  .phones {
+    grid-template-columns: repeat(3, min(70vw, 300px)); column-gap: 16px;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter);
+    overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter);
+  }
+  .phones figure { scroll-snap-align: start; }
   .ledger .entry { grid-template-columns: minmax(0, 1fr) auto; }
   .foot nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
   .foot nav a { margin: 0; }

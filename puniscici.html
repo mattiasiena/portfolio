@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://mattts.it/puniscici.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="css/style.css?v=19">
 </head>
 <body>
 
@@ -59,20 +59,43 @@
     </div>
   </div>
 
+  <!-- Immagini in img/, prese dal README del gioco: quella da computer ha un ritaglio più stretto per il telefono -->
+  <figure class="cover">
+    <picture>
+      <source media="(max-width: 640px)" srcset="img/puniscici-computer-telefono.webp" width="702" height="768">
+      <img class="shot" src="img/puniscici-computer.webp" alt="Un turno di gioco, con una Sfida, uno Snag e i pulsanti Non ce la faccio e Fatto" data-t-alt="punTurnAlt" width="1600" height="899">
+    </picture>
+    <figcaption class="note" data-t="punShot">Un turno di gioco da computer: la classifica resta accanto alle carte.</figcaption>
+  </figure>
+
   <section class="block" aria-labelledby="h-gioco">
     <h2 id="h-gioco" data-t="punPlayTitle">Come si gioca</h2>
     <div class="entries">
       <div class="entry">
         <p class="say" data-t="punPlay">A ogni turno si pescano una Sfida e uno Snag, una complicazione da rispettare nello stesso momento. Chi ce la fa prende un punto, chi non ce la fa riceve una Penitenza.</p>
         <p class="note" data-t="punPlayNote">Vince chi arriva per primo a 5 punti. Il traguardo si può cambiare, o togliere del tutto.</p>
+        <div class="phones">
+          <figure>
+            <img class="shot" src="img/puniscici-inizio.webp" alt="La schermata iniziale, con la scelta della modalità e i nomi di chi gioca" data-t-alt="punStartAlt" width="600" height="1298" loading="lazy">
+            <figcaption class="note" data-t="punStep1">Si scelgono la modalità e chi gioca.</figcaption>
+          </figure>
+          <figure>
+            <img class="shot" src="img/puniscici-gioca.webp" alt="Le carte di un turno da telefono: la Sfida in bianco e lo Snag in giallo" data-t-alt="punDrawAlt" width="600" height="1298" loading="lazy">
+            <figcaption class="note" data-t="punStep2">Si pescano Sfida e Snag, e parte il timer.</figcaption>
+          </figure>
+          <figure>
+            <img class="shot" src="img/puniscici-penitenza.webp" alt="Il pannello con la Penitenza, che si può fare, rifiutare o lasciare in sospeso" data-t-alt="punPanelAlt" width="600" height="1298" loading="lazy">
+            <figcaption class="note" data-t="punStep3">Chi ha il turno può punire qualcuno.</figcaption>
+          </figure>
+        </div>
       </div>
       <div class="entry">
         <p class="say" data-t="punFree">Nessuno è obbligato a fare nulla: le carte si possono cambiare, il turno si può saltare e la Penitenza si può rifiutare.</p>
         <p class="note" data-t="punFreeNote">All’inizio si cambiano fino a tre carte per turno, e chi salta o rifiuta perde un punto. Anche queste regole si possono cambiare.</p>
       </div>
       <div class="entry">
-        <p class="say" data-t="punPeople">Si gioca da 2 a 25 persone, che possono entrare o uscire anche a partita iniziata. Si può dare una Penitenza a un altro giocatore quando si vuole, o lasciarla in sospeso per dopo.</p>
-        <p class="note" data-t="punPeopleNote">Per le sfide a tempo c’è un timer da 30 secondi.</p>
+        <p class="say" data-t="punPeople">Si gioca da 2 a 25 persone, che possono entrare o uscire anche a partita iniziata. Nel proprio turno si può dare una Penitenza a un altro giocatore, da fare subito o da lasciare in sospeso.</p>
+        <p class="note" data-t="punPeopleNote">Quando si pescano le carte parte un timer da 30 secondi, che si può mettere in pausa.</p>
       </div>
       <div class="entry">
         <p class="say" data-t="punCards">Le carte sono 265, in quattro mazzi che si attivano e si disattivano. Se ne possono scrivere di nuove, e quelle del gioco si possono modificare o escludere.</p>
@@ -148,9 +171,9 @@
   </div>
 </footer>
 
-<script src="js/en.js?v=18"></script>
-<script src="js/main.js?v=18"></script>
-<script src="js/menu.js?v=18"></script>
-<script src="js/contours.js?v=18"></script>
+<script src="js/en.js?v=19"></script>
+<script src="js/main.js?v=19"></script>
+<script src="js/menu.js?v=19"></script>
+<script src="js/contours.js?v=19"></script>
 </body>
 </html>
