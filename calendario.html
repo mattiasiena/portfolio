@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://mattts.it/calendario.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
 
@@ -50,8 +50,8 @@
   <div class="block first">
     <div class="entries">
       <div class="entry">
-        <p class="say" data-t="calSay">App per il computer che raccoglie gli impegni in un calendario. I dati restano sul dispositivo e non vengono sincronizzati con altri.</p>
-        <p class="note" data-t="calNote">2026. TypeScript, Electron, React, FullCalendar e SQLite.</p>
+        <p class="say" data-t="calSay">App per il computer che tiene insieme prenotazioni e note. I dati restano sul dispositivo e non vengono sincronizzati con altri.</p>
+        <p class="note" data-t="calNote">2026. TypeScript, Electron, React, FullCalendar e SQLite. Qui è descritta la versione 0.1.5 per Windows; quella per Linux ha funzioni diverse.</p>
       </div>
     </div>
   </div>
@@ -60,41 +60,49 @@
   <figure class="cover">
     <picture>
       <source media="(max-width: 640px)" srcset="img/calendario-mese-telefono.webp" width="1040" height="1094">
-      <img class="shot" src="img/calendario-mese.webp" alt="Il mese di novembre in Calendario, con gli impegni di ogni giorno" data-t-alt="calMonthAlt" width="2304" height="1440">
+      <img class="shot" src="img/calendario-mese.webp" alt="Il mese di aprile in Calendario, con le prenotazioni di ogni giorno" data-t-alt="calMonthAlt" width="2304" height="1440">
     </picture>
-    <figcaption class="note" data-t="calShots">Le immagini mostrano la versione per Windows, con impegni di esempio.</figcaption>
+    <figcaption class="note" data-t="calShots">Le immagini mostrano la versione 0.1.5, con prenotazioni di esempio.</figcaption>
   </figure>
 
   <section class="block" aria-labelledby="h-cosa">
     <h2 id="h-cosa" data-t="calDoesTitle">Cosa fa</h2>
     <div class="entries">
       <div class="entry">
-        <p class="say" data-t="calDoes">La schermata iniziale mostra gli impegni di oggi e di domani. Il calendario si può vedere per mese, per settimana o per giorno.</p>
+        <p class="say" data-t="calDoes">La schermata iniziale mostra le prenotazioni di oggi e di domani. Il calendario si può vedere per mese, per settimana o per giorno.</p>
         <p class="note" data-t="calDoesNote">A mezzanotte la schermata iniziale si aggiorna da sola.</p>
         <picture>
           <source media="(max-width: 640px)" srcset="img/calendario-home-telefono.webp" width="800" height="776">
-          <img class="shot" src="img/calendario-home.webp" alt="La schermata iniziale, con la data e gli impegni di oggi in ordine di orario" data-t-alt="calHomeAlt" width="1840" height="776" loading="lazy">
+          <img class="shot" src="img/calendario-home.webp" alt="La schermata iniziale, con la data e le prenotazioni di oggi in ordine di orario" data-t-alt="calHomeAlt" width="1840" height="776" loading="lazy">
         </picture>
       </div>
       <div class="entry">
-        <p class="say" data-t="calEdit">Un doppio clic su un giorno o su un orario crea un impegno, con un titolo e una descrizione facoltativa. Per spostarlo si trascina, per cambiarne la durata si tira il bordo.</p>
-        <p class="note" data-t="calEditNote">Con un clic sull’impegno si modifica o si elimina. Prima di eliminarlo, il programma chiede conferma.</p>
+        <p class="say" data-t="calEdit">Un doppio clic su un giorno o su un orario crea una prenotazione, con un titolo e una descrizione facoltativa. Per spostarla si trascina, per cambiarne la durata si tira il bordo.</p>
+        <p class="note" data-t="calEditNote">Con un clic sulla prenotazione si modifica o si elimina. Prima di eliminarla, il programma chiede conferma.</p>
         <picture>
           <source media="(max-width: 640px)" srcset="img/calendario-modifica-telefono.webp" width="920" height="698">
-          <img class="shot" src="img/calendario-modifica.webp" alt="La finestra per modificare un impegno, con titolo, descrizione e i pulsanti Elimina, Annulla e Salva" data-t-alt="calEditAlt" width="1840" height="1240" loading="lazy">
+          <img class="shot" src="img/calendario-modifica.webp" alt="La finestra per modificare una prenotazione, con titolo, descrizione e i pulsanti Elimina, Annulla e Salva" data-t-alt="calEditAlt" width="1840" height="1240" loading="lazy">
         </picture>
       </div>
       <div class="entry">
-        <p class="say" data-t="calNotes">C’è anche un blocco note: la prima riga fa da titolo e il testo si salva da solo mentre si scrive.</p>
-        <p class="note" data-t="calNotesNote">Nella versione per Windows.</p>
+        <p class="say" data-t="calNotes">C’è anche un blocco note: la prima riga fa da titolo e il testo si salva da solo mentre si scrive. Una barra di ricerca trova le note per parole del titolo o del testo.</p>
+        <p class="note" data-t="calNotesNote">La ricerca non bada a maiuscole, accenti e ordine delle parole.</p>
         <picture>
-          <source media="(max-width: 640px)" srcset="img/calendario-note-telefono.webp" width="1040" height="1094">
-          <img class="shot" src="img/calendario-note.webp" alt="Il blocco note con una nota aperta, che elenca l’attrezzatura e il programma della giornata" data-t-alt="calNotesAlt" width="1840" height="1240" loading="lazy">
+          <source media="(max-width: 640px)" srcset="img/calendario-note-telefono.webp" width="568" height="794">
+          <img class="shot" src="img/calendario-note.webp" alt="Il blocco note durante una ricerca: la parola «foto» trova quattro note" data-t-alt="calNotesAlt" width="1840" height="1240" loading="lazy">
         </picture>
       </div>
       <div class="entry">
-        <p class="say" data-t="calTray">Chiusa la finestra, il programma resta attivo tra le icone di sistema e si riapre da lì.</p>
-        <p class="note" data-t="calTrayNote">Se lo si avvia una seconda volta, torna in primo piano la finestra già aperta.</p>
+        <p class="say" data-t="calBackup">Dalla schermata iniziale si salva un backup: un file con tutte le prenotazioni e le note, nella cartella che si sceglie. Si può caricare anche su un altro computer.</p>
+        <p class="note" data-t="calBackupNote">Prima di caricarlo, il programma controlla il file. Dei dati che sostituisce conserva una copia.</p>
+      </div>
+      <div class="entry">
+        <p class="say" data-t="calTray">Chiusa la finestra, il programma resta attivo tra le icone di sistema e si riapre da lì. Può anche avviarsi da solo insieme a Windows.</p>
+        <p class="note" data-t="calTrayNote">L’avvio automatico si attiva con un clic destro sull’icona. All’inizio è spento.</p>
+      </div>
+      <div class="entry">
+        <p class="say" data-t="calGuide">La guida all’utilizzo è dentro il programma e si apre anche senza internet.</p>
+        <p class="note" data-t="calGuideNote">È un PDF: il collegamento è in basso a destra.</p>
       </div>
     </div>
   </section>
@@ -104,14 +112,14 @@
     <div class="entries">
       <div class="entry">
         <p class="say" data-t="calBuilt">Il codice è diviso in tre parti: il processo principale, che gestisce la finestra e il database, l’interfaccia in React e un ponte sicuro che le collega.</p>
-        <p class="note" data-t="calBuiltNote">L’interfaccia non tocca i file: attraverso il ponte può chiedere solo operazioni precise, come leggere, salvare o eliminare un impegno.</p>
+        <p class="note" data-t="calBuiltNote">L’interfaccia non tocca i file: attraverso il ponte può chiedere solo operazioni precise, come leggere, salvare o eliminare una prenotazione.</p>
       </div>
       <div class="entry">
-        <p class="say" data-t="calData">Gli impegni sono salvati in un database SQLite sul computer. Quando il programma si aggiorna, il database si adatta alla versione nuova e i dati restano.</p>
+        <p class="say" data-t="calData">Prenotazioni e note sono salvate in un database SQLite sul computer. Quando il programma si aggiorna, il database si adatta alla versione nuova e i dati restano.</p>
         <p class="note" data-t="calDataNote">Nessun account e nessun dato inviato online.</p>
       </div>
       <div class="entry">
-        <p class="say" data-t="calTests">TypeScript controlla i tipi prima di ogni compilazione, e i test automatici verificano i calcoli su date e orari.</p>
+        <p class="say" data-t="calTests">TypeScript controlla i tipi prima di ogni compilazione, e i test automatici verificano date e orari, la ricerca nelle note e i backup.</p>
         <p class="note" data-t="calTestsNote">Il calendario usa la libreria FullCalendar.</p>
       </div>
     </div>
@@ -121,8 +129,8 @@
     <h2 id="h-scrivimi" data-t="writeTitle">Scrivimi</h2>
     <div class="entries">
       <div class="entry">
-        <p class="say" data-t="calCustom">Il programma si può adattare alle tue esigenze: testi, colori, informazioni da salvare per ogni impegno, schermate e funzioni nuove.</p>
-        <p class="note" data-t="calCustomNote">Per esempio, per le prenotazioni di un’attività, i turni o le scadenze.</p>
+        <p class="say" data-t="calCustom">Il programma si può adattare alle tue esigenze: testi, colori, informazioni da salvare per ogni prenotazione, schermate e funzioni nuove.</p>
+        <p class="note" data-t="calCustomNote">Per esempio, per gli appuntamenti di uno studio, i turni o le scadenze.</p>
       </div>
       <div class="entry">
         <div>
@@ -167,9 +175,9 @@
   </div>
 </footer>
 
-<script src="js/en.js?v=20"></script>
-<script src="js/main.js?v=20"></script>
-<script src="js/menu.js?v=20"></script>
-<script src="js/contours.js?v=20"></script>
+<script src="js/en.js?v=21"></script>
+<script src="js/main.js?v=21"></script>
+<script src="js/menu.js?v=21"></script>
+<script src="js/contours.js?v=21"></script>
 </body>
 </html>

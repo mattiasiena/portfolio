@@ -28,12 +28,12 @@ Introduction, availability, skills and work experience.
 
 Two projects so far:
 
-- **Calendario**, a desktop calendar for Windows and Linux, made with TypeScript, Electron, React and SQLite. Its code is private, so its title opens a small “Page locked” window instead of a link.
+- **Calendario**, a desktop app for bookings and notes, for Windows and Linux, made with TypeScript, Electron, React and SQLite. Its code is private, so its title opens a small “Page locked” window instead of a link.
 - **[Puniscici](https://puniscici.mattts.it)**, a party card game for adults that runs in the browser, made with HTML, CSS and JavaScript ([code](https://github.com/mattiasiena/Puniscici)).
 
 ![Projects section: Calendario and Puniscici, each with a description and the technologies used](docs/projects.jpg)
 
-The note next to each project links to its own page, with a longer description and a link to write an email about it: [`calendario.html`](calendario.html) also shows screenshots of the app and says how it can be adapted, and [`puniscici.html`](puniscici.html) shows screenshots of the game, explains how to play and invites visitors to ask for a game of their own.
+The note next to each project links to its own page, with a longer description and a link to write an email about it: [`calendario.html`](calendario.html) describes version 0.1.5 for Windows, shows screenshots of it and says how it can be adapted, and [`puniscici.html`](puniscici.html) shows screenshots of the game, explains how to play and invites visitors to ask for a game of their own.
 
 ![Top of the Calendario page: a short description, the month view of the app and its home screen](docs/project-page.jpg)
 
@@ -160,7 +160,7 @@ GitHub Pages publishes the `main` branch at [mattts.it](https://mattts.it): ever
 - **Styles and scripts:** after changing a file in `css/` or `js/`, raise the number after `?v=` in every link in `index.html`, `calendario.html` and `puniscici.html`. Browsers keep these files for ten minutes, and the new number makes them fetch the new ones at once. This includes `js/en.js`.
 - **Projects:** each one is an `<article>` in the Projects section. To add another, copy the Puniscici one and give its texts new keys, in `js/en.js` too. To give it a page too, copy `calendario.html`, change the name in `data-page` and add its title and description to `pages` in `js/en.js`.
 - **CV:** to update it, replace `Mattia-Siena-CV.pdf` and keep the same name, so the link on the home page still works.
-- **Images:** they go in `img/`, as WebP. The wide ones also have a narrower crop for phones, with `-telefono` in the name. The description goes in `alt`, and its English version in `js/en.js`, under the key in `data-t-alt`. The events in the Calendario screenshots are made up; the Puniscici ones come from the README of the game. The frame around them is not part of the files: it is drawn by `.shot` in `css/style.css`, with the contour lines in `img/cornice.svg`.
+- **Images:** they go in `img/`, as WebP. The wide ones also have a narrower crop for phones, with `-telefono` in the name. The description goes in `alt`, and its English version in `js/en.js`, under the key in `data-t-alt`. The bookings and notes in the Calendario screenshots are made up; the Puniscici ones come from the README of the game. The frame around them is not part of the files: it is drawn by `.shot` in `css/style.css`, with the contour lines in `img/cornice.svg`.
 - **Header and footer:** they are repeated in `calendario.html` and `puniscici.html`. Change them there too.
 - **Sections:** each one is a `<section class="part">` with an `id`. A new one also needs a link in the menu and in the footer.
 - **Text size:** all the text has the same size, the `--text` variable at the top of `css/style.css`. Only the main titles are larger and the notes (`class="note"`) smaller. Headings in the left column (`h3`) stand out by weight: they are bold, like the section titles.
