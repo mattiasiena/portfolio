@@ -254,7 +254,7 @@ a:hover { text-decoration-color: currentColor; }
 .masthead p { color: var(--mute); }
 
 /* Titoli animati (js/titles.js): print("Profilo") sta sopra il titolo, poi resta solo il titolo */
-h2.title { position: relative; }
+.title { position: relative; }
 .place { visibility: hidden; }
 .code { position: absolute; left: 0; top: 0; white-space: pre; font-weight: 400; }
 .call { color: var(--mute); }
@@ -265,18 +265,24 @@ h2.title { position: relative; }
 @keyframes blink { to { opacity: 0; } }
 /* Sul telefono print(" ") è più piccolo, altrimenti la riga non ci sta */
 @media (max-width: 640px) { .call, .sign { font-size: 0.62em; } }
-@media (max-width: 350px) { .call, .sign { font-size: 0.45em; } }
+@media (max-width: 372px) { .call, .sign { font-size: 0.45em; } }
+@media (max-width: 340px) { .call, .sign { font-size: 0.36em; } }
 @media screen and (prefers-reduced-motion: no-preference) { /* stampando si vede tutto */
   .wait { opacity: 0; }
   /* La scritta a destra di Profilo arriva con il risultato: prima la riga di codice potrebbe finirci sopra */
   .masthead p { transition: opacity 0.5s; }
-  .masthead:has(.wait, .code:not(.run)) p { opacity: 0; transition: none; }
+  .masthead:has(h2.wait, h2 > .code:not(.run)) p { opacity: 0; transition: none; }
+}
+/* Nelle pagine dei progetti a destra c'è un link: aspetta solo alle larghezze in cui il codice lo toccherebbe */
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 440px) and (max-width: 760px) {
+  .masthead:has(h1.wait, h1 > .code:not(.run)) p { opacity: 0; transition: none; }
 }
 /* Finché lo script non è pronto i titoli aspettano nascosti, così non lampeggiano; se non arriva, compaiono da soli */
 @media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  h2.title:not(.ready) { animation: late 1ms 2.5s backwards; }
+  .title:not(.ready) { animation: late 1ms 2.5s backwards; }
 }
 @keyframes late { from { opacity: 0; } }
+@media print { .code { display: none; } .place { visibility: visible; } }
 
 /* Lo stesso sfondo della home, più tenue: nasce in fondo alla sezione di prima, sta dietro al titolo
    e si spegne piano dove comincia il testo */

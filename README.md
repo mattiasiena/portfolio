@@ -121,7 +121,7 @@ If any of this changes, for example by adding analytics, the notes in the footer
 ├── css/style.css     Styles, with the page colours at the top of the file
 ├── js/main.js        Language switch
 ├── js/en.js          English text
-├── js/titles.js      Animated titles of the main page
+├── js/titles.js      Animated titles
 ├── js/menu.js        Drop-down menu
 ├── js/popup.js       “Page locked” window
 ├── js/contours.js    Animated background
@@ -166,6 +166,6 @@ GitHub Pages publishes the `main` branch at [mattts.it](https://mattts.it): ever
 - **Header and footer:** they are repeated in `calendario.html` and `puniscici.html`. Change them there too.
 - **Sections:** each one is a `<section class="part">` with an `id`. A new one also needs a link in the menu and in the footer.
 - **Text size:** all the text has the same size, the `--text` variable at the top of `css/style.css`. Only the main titles are larger and the notes (`class="note"`) smaller. Headings in the left column (`h3`) stand out by weight: they are bold, like the section titles.
-- **Title animation:** on the main page a cursor types `print("Profile")`, then the code goes away and the title stays. It plays once for each of the four section titles, when it comes into view. The speed is set at the top of `js/titles.js`, the colours are in the “Titoli animati” part of `css/style.css`.
+- **Title animation:** a cursor types `print("Profile")`, then the code goes away and the title stays. It plays once for each large title, on the main page and on the project pages, when it comes into view. The speed is set at the top of `js/titles.js`, the colours are in the “Titoli animati” part of `css/style.css`.
 - **Screenshots:** the images in `docs/` are not updated automatically. Take them again when the texts change.
 - **Colours:** page colours are the variables at the top of `css/style.css`. The cube and the contour lines have their own, in `js/cube.js` and `js/contours.js`.

@@ -1,9 +1,9 @@
-/* Animazione dei titoli Profilo, Progetti, Studi e Contatti: un cursore scrive print("Profilo"),
+/* Animazione dei titoli grandi, nella home e nelle pagine dei progetti: un cursore scrive print("Profilo"),
    poi la riga "viene eseguita" e resta solo il risultato, il titolo.
    Parte una volta sola, quando il titolo entra nello schermo. I colori sono in css/style.css, alla voce "Titoli animati".
    Il codice è solo un velo sopra il titolo, che tiene il suo posto: il testo intorno non si sposta. */
 (() => {
-  const titles = [...document.querySelectorAll("h2.title")];
+  const titles = [...document.querySelectorAll(".title")];
   titles.forEach((title) => title.classList.add("ready")); // da qui in poi se ne occupa questo file
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
 
